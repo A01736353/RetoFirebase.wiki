@@ -4,16 +4,6 @@
 
 Implementación de internet de las cosas (Gpo 501)
 
-## Índice
-
-A continuación se enlistan los contenidos de la wiki. Puedes hacer clic para acceder a cada una de las páginas.
-
-- [Aplicación IoT](https://github.com/A01736353/RetoFirebase/wiki/Aplicaci%C3%B3n-IoT)
-
-- [Base de datos Firebase](https://github.com/A01736353/RetoFirebase/wiki/Base-de-Datos---FireBase)
-
-- [MIT App Inventor](https://github.com/A01736353/RetoFirebase/wiki/MIT-App-Inventor)
-
 ## Proyecto Final - Prototipo de sensores
 
 En este proyecto se presentan los procedimientos y documentación relativa al proyecto del bloque de Implementación del Internet de las Cosas (Gpo. 501) con el profesor Emmanuel Torres Ríos. La entrega de este proyecto se dió el **14 de noviembre de 2022**.
@@ -34,7 +24,16 @@ Como sensores utilizados para este proyecto están:
 - Sensor de fotorecepción
 - Sensor de flama
 
-Si deseas acceder a la Wiki puedes hacer clic [aquí](https://github.com/A01736353/RetoFirebase/wiki).
+## Índice
+
+A continuación se enlistan los contenidos de la wiki. Puedes hacer clic para acceder a cada una de las páginas.
+
+- [Aplicación IoT](https://github.com/A01736353/RetoFirebase/wiki/Aplicaci%C3%B3n-IoT)
+
+- [Base de datos Firebase](https://github.com/A01736353/RetoFirebase/wiki/Base-de-Datos---FireBase)
+
+- [MIT App Inventor](https://github.com/A01736353/RetoFirebase/wiki/MIT-App-Inventor)
+
 
 ## Integrantes del equipo
 
