@@ -2,6 +2,8 @@
 
 La wiki presente documenta la realización del Proyecto Final del bloque de Implementación de internet de las cosas (Gpo 501).
 
+//INSERTAR INTRODUCCION
+
 ## índice
 
 A continuación se enlistan los contenidos de la wiki. Puedes hacer clic para acceder a cada una de las páginas.
