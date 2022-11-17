@@ -1,8 +1,12 @@
 [<img src="https://javier.rodriguez.org.mx/itesm/2014/tecnologico-de-monterrey-blue.png" width=55% height=55%>](https://tec.mx/es)
 
-# TC1004B_IoT
+# Proyecto Final - Prototipo de sensores
 
-Implementación de internet de las cosas (Gpo 501)
+TC1004B_IoT - Implementación de internet de las cosas (Gpo 501)
+
+- [**A01736171**](mailto:a01736171@tec.mx) Jesús Alejandro Gómez Bautista
+- [**A01656774**](mailto:a01656774@tec.mx) César Guerra Martínez
+- [**A01736353**](mailto:a01736353@tec.mx) Alejandro Daniel Moctezuma Cruz
 
 ## Índice
 
@@ -14,7 +18,7 @@ A continuación se enlistan los contenidos de la wiki. Puedes hacer clic para ac
 
 - [MIT App Inventor](https://github.com/A01736353/RetoFirebase/wiki/MIT-App-Inventor)
 
-## Proyecto Final - Prototipo de sensores
+## Descripción del proyecto
 
 En este proyecto se presentan los procedimientos y documentación relativa al proyecto del bloque de Implementación del Internet de las Cosas (Gpo. 501) con el profesor Emmanuel Torres Ríos. La entrega de este proyecto se dió el **14 de noviembre de 2022**.
 
@@ -35,14 +39,6 @@ Como sensores utilizados para este proyecto están:
 - Sensor de movimiento
 - Sensor de fotorecepción
 - Sensor de flama
-
-## Integrantes del equipo
-
-Los integrantes del equipo de este proyecto son:
-
-- [**A01736171**](mailto:a01736171@tec.mx) Jesús Alejandro Gómez Bautista
-- [**A01656774**](mailto:a01656774@tec.mx) César Guerra Martínez
-- [**A01736353**](mailto:a01736353@tec.mx) Alejandro Daniel Moctezuma Cruz
 
 ## Elementos
 
