@@ -1,4 +1,3 @@
-Hola :D
 # ¿Qué es?
 # Presentación
 ## Designer
