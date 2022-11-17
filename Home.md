@@ -1,6 +1,7 @@
 # Reto Final - Prototipo de sensores
 
-La wiki presente documenta la realización del Proyecto Final del bloque de Implementación de internet de las cosas (Gpo 501).
+La wiki presente documenta la realización del Proyecto Final del bloque de Implementación de internet de las cosas (Gpo 501), por el profesor Emmanuel Torres Ríos. La entrega de este proyecto se dio el 28 de noviembre de 2022.
+
 
 //INSERTAR INTRODUCCION
 
