@@ -81,9 +81,9 @@ En esta ocasión, utilizamos los códigos de Python para el envío de datos en c
 
 ## Envio de Datos
 
-Para el envío de datos, se requiere de la utilización de un IDE así como un código
+Como segundo lenguaje se encuentra el uso de Python, junto con una IDE que soporte este lenguaje, para poder leer y escribir en la base de datos. En este caso en concreto utilizamos Replit como IDE, así como un código en lenguaje Python para enviar mensajes en la base de datos de Firebase. El código utilizado es el siguiente:
 
-El codigo utilizado es el siguiente:
+
 
 
 ## Lectura de Datos
