@@ -18,8 +18,11 @@ Para la lectura de datos, se utiliza un ESP32 en conjunto con los sensores corre
 
 ## Sensor de Temperatura y Humedad
 
+Este sensor permite medir los parámetros de temperatura y humedad presentes en el ambiente. Referente a la temperatura, es posible encontrar un valor de lectura en grados C° y F°.
+
 
 ## Sensor de Flama
+
 
 
 ## Sensor de Presencia
@@ -29,6 +32,14 @@ Para la lectura de datos, se utiliza un ESP32 en conjunto con los sensores corre
 ## Sensor de luminosidad
 
 
+## Conexión realizada
+
+Para comprobar el funcionamiento de los sensores, fue importante llevar a cabo una conexión con la cual el ESP32 pudiera comunicarse con cada uno de los sensores. La conexión que se utilizó se presenta a continuación:
+
+<img src="https://media.istockphoto.com/id/1147544807/vector/thumbnail-image-vector-graphic.jpg?s=612x612&w=0&k=20&c=rnCKVbdxqkjlcs3xH87-9gocETqpspHFXu5dIGB4wuM=" width=40% height=40%>
+
+
+Tal y como se puede apreciar, en este sistema se logran colocar todos los sensores necesarios. De la misma forma, utilizamos cables ........
 
 # Python
 
