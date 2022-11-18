@@ -35,7 +35,7 @@ Python es un lenguaje de programación de alto nivel creado en 1991. Es conocido
 
 ## Envio de Datos
 
-Para el envío de datos, se requiere de la utilización de un IDE
+Para el envío de datos, se requiere de la utilización de un IDE así como un código
 
 
 ## Lectura de Datos
