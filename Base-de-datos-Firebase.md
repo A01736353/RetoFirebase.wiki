@@ -1,3 +1,7 @@
+## Contenidos
+
+
+
 ## Creación de la base de datos
 
 Como primer paso de este proyecto final (o reto), se tuvo que llevar a cabo la creación de una base de datos en una plataforma que permitiese almacenar estos datos, hacer pruebas con ellos, y que tuviera compatibilidad con los sistemas que se utilizarían más adelante en las pruebas.
@@ -17,4 +21,4 @@ organización de Google Cloud a itesm.mx. Se desactivó la opción de Google Ana
 
 ## Configuración de Firebase
 
-Una vez dentro del proyecto, es posible encontrar la dirección de ---------------- en ------------------------
+Una vez dentro del proyecto, es posible encontrar la dirección de ---------------- en el apartado de ------------------------
