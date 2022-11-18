@@ -12,7 +12,7 @@ aaa
 
 ## ¿Qué es?
 
-## Lectura de sensores
+# Lectura de sensores
 
 ## Sensor Temperatura y Humedad
 
