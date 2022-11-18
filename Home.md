@@ -48,7 +48,7 @@ Las fases documentadas en este proyecto son:
 - [Lectura y escritura de la **base de datos** usando **Python**](https://github.com/A01736353/RetoFirebase/wiki/Aplicaci%C3%B3n-IoT#python)
 - [Lectura y escritura de la **base de datos** usando **Arduino IDE**](https://github.com/A01736353/RetoFirebase/wiki/Aplicaci%C3%B3n-IoT#arduino)
 - [Lectura y escritura de la **base de datos** usando **AppInventor**](https://github.com/A01736353/RetoFirebase/wiki/MIT-App-Inventor)
-- [Lectura de datos de **sensores** haciendo uso de los periféricos de un **ESP32**]()
+- [Lectura de datos de **sensores** haciendo uso de los periféricos de un **ESP32**](https://github.com/A01736353/RetoFirebase/wiki/Aplicaci%C3%B3n-IoT)
 
 
 ## Características del sistema
@@ -62,5 +62,5 @@ Los requisitos que se espera que se cumplan en este proyecto son:
 
 ## Licencia
 
-Este proyecto cuenta con la licensia GPLv3, la cual estipula que no se puede vender ni demandar por la auditoría del programa.
+Este proyecto cuenta con la licencia GPLv3, la cual estipula que no se puede vender ni demandar por la auditoría del programa. Esto además implica que no es posible buscar una remuneración económica por el código, ni por una variación del mismo. El objetivo de esta licencia es que el contenido en este repositorio, así como con cualquier código que presente esta licencia, sea libre y permita la redistribución siempre que sea libre y gratuita.
 
