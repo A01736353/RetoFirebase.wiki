@@ -23,4 +23,4 @@ organización de Google Cloud a itesm.mx. Se desactivó la opción de Google Ana
 
 ## Configuración de Firebase
 
-Una vez dentro del proyecto, es posible encontrar la dirección de ---------------- en el apartado de ------------------------
+Una vez dentro del proyecto, es posible encontrar la dirección de ---------------- en el apartado de ------------------------. Esta sirve para --------------------------
