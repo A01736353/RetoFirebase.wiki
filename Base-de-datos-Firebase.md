@@ -1,6 +1,8 @@
 ## Contenidos
 
-
+- Creación de la base de datos
+- Proceso de la creación
+- Configuración de Firebase
 
 ## Creación de la base de datos
 
