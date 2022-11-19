@@ -22,7 +22,7 @@ En este apartado tenemos las secciones de Blocks y Viewer. En la primera, es pos
 
 # Pantalla - Presentación
 
-Una vez entendidos los elementos del MIT App Inventor, fue posible el diseño de la aplicación que sería utilizada para la transmisión de los datos. 
+Una vez entendidos los elementos del MIT App Inventor, fue posible el diseño de la aplicación que sería utilizada para la transmisión de los datos. Haciendo uso de las herramientas, fue posible generar un diseño de la pantalla de presentación, la cual debía contener los valores transmitidos por el ESP32 y la lectura de sus sensores en la base de datos.
 
 ## Designer
 
