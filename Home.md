@@ -48,7 +48,7 @@ Las fases documentadas en este proyecto son:
 - [Lectura y escritura de la **base de datos** usando **Python**](https://github.com/A01736353/RetoFirebase/wiki/Aplicaci%C3%B3n-IoT#python)
 - [Lectura y escritura de la **base de datos** usando **Arduino IDE**](https://github.com/A01736353/RetoFirebase/wiki/Aplicaci%C3%B3n-IoT#arduino)
 - [Lectura y escritura de la **base de datos** usando **AppInventor**](https://github.com/A01736353/RetoFirebase/wiki/MIT-App-Inventor)
-- [Lectura de datos de **sensores** haciendo uso de los periféricos de un **ESP32**](https://github.com/A01736353/RetoFirebase/wiki/Aplicaci%C3%B3n-IoT)
+- [Lectura de datos de **sensores** haciendo uso de los periféricos de un **ESP32**](https://github.com/A01736353/RetoFirebase/wiki/Aplicaci%C3%B3n-IoT#lectura-de-sensores)
 
 
 ## Características del sistema
