@@ -17,9 +17,10 @@ por parte de Google. Se decidió tomar esta opción gracias a que:
 
 # Proceso de Creación
 
-Como primer paso se accedió a [**Firebase**](https://firebase.google.com/?hl=es) y se inició sesión con la cuenta institucional.
-Una vez realizado este paso, se hizo clic en "Comenzar" y "Crear un proyecto" respectivamente. Aquí se asignó un nombre del proyecto, un identificador único y se seleccionó como
-organización de Google Cloud a itesm.mx. Se desactivó la opción de Google Analytics así como las funciones experimentales.
+- Como primer paso se accedió a [**Firebase**](https://firebase.google.com/?hl=es) y se inició sesión con la cuenta institucional
+- Una vez realizado este paso, se hizo clic en "Comenzar" y "Crear un proyecto" respectivamente
+- Aquí se asignó un nombre del proyecto, un identificador único y se seleccionó como organización de Google Cloud a itesm.mx
+- Se desactivó la opción de Google Analytics así como las funciones experimentales.
 
 # Configuración de Firebase
 
