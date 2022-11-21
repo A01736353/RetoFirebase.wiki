@@ -35,10 +35,11 @@ El objetivo de este reto es utilizar los conocimientos y habilidades necesarios 
 
 Como sensores utilizados para este proyecto están:
 
-- Sensor de temperatura y densidad
-- Sensor de movimiento
-- Sensor de fotorecepción
-- Sensor de flama
+- [Sensor de Temperatura y Humedad](https://github.com/A01736353/RetoFirebase/wiki/Aplicaci%C3%B3n-IoT#sensor-de-temperatura-y-humedad)
+- [Sensor de Fuerza](https://github.com/A01736353/RetoFirebase/wiki/Aplicaci%C3%B3n-IoT#sensor-de-fuerza)
+- [Sensor de Presencia](https://github.com/A01736353/RetoFirebase/wiki/Aplicaci%C3%B3n-IoT#sensor-de-presencia)
+- [Sensor de Luminosidad](https://github.com/A01736353/RetoFirebase/wiki/Aplicaci%C3%B3n-IoT#sensor-de-luminosidad)
+
 
 ## Elementos
 
