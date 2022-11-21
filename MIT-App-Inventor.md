@@ -11,6 +11,7 @@ MIT App Inventor es un entorno de desarrollo de software que tiene como finalida
 
 MIT App Inventor cuenta con una interfaz un tanto intuitiva para su desarrollo de aplicaciones. En la parte posterior, cuenta con pestañas que tienen como finalidad colocar las opciones más generales a la hora de administrar proyectos, como la creación, apertura o exportación de los mismos. Debajo de esta se encuentran los botones de administración de pantallas, así como la distinción entre los dos apartados más importantes de la aplicación:
 
+
 - Designer, en donde es posible crear las interfaces y añadir los componentes con las propiedades necesarias.
 - Blocks, en donde se lleva a cabo la programación mediante el uso de bloques funcionales, los cuales pueden ser añadidos, modificados o eliminados para brindar funcionalidad a los elementos del Designer.
 
@@ -22,19 +23,26 @@ En este apartado tenemos las secciones de Blocks y Viewer. En la primera, es pos
 
 # Pantalla - Presentación
 
-Una vez entendidos los elementos del MIT App Inventor, fue posible el diseño de la aplicación que sería utilizada para la transmisión de los datos. Haciendo uso de las herramientas, fue posible generar un diseño de la pantalla de presentación, la cual debía contener los valores transmitidos por el ESP32 y la lectura de sus sensores en la base de datos.
+Una vez entendidos los elementos del MIT App Inventor, fue posible el diseño de la aplicación que sería utilizada para la transmisión de los datos. Haciendo uso de las herramientas, fue posible generar un diseño de la pantalla de presentación, la cual se mostraría al iniciar la aplicación, siendo su único objetivo el mostrar el nombre de la aplicación y los integrantes, sirviendo como una presentación antres de entrar al apartado funcional.
 
 ## Designer
-
+En el apartado visual de esta pantalla, al no buscar que haya interacción con el usuario, lo único que se hizo fue agregar varias Labels mostrando la información relevante (nombre de la aplicación, nombre y matrícula de los integrantes, y un "logo"); siendo lo único a denotar el uso de un Clock con un intervalo de 5 segundos, que toma relevancia en la siguiente sección.
+**IMAGEN DE PANTALLA - PRESENTACIÓN DESIGNER**
 
 ## Blocks
-
+En el apartado del código de esta pantalla, este se compone de solo dos Blocks para determinar su comprtamiento, en el primero se indicó que, cuando se inicializara la aplicación en la pantalla de presentación, el Clock que agregamos se activaría; y, en el segundo, se definió que, cuando Clock terminase su tiempo, se pasaría a la pantalla de funcionalidad Screen 1.
+**IMAGEN BLOCK "WHEN PRESENTACION"**
+**IMAGEN BLOCK "CLOCK TIMER"**
 
 # Pantalla - Screen 1
 
+Habiendo creado la pantalla de presentación de la aplicación, se prosiguió por la pantalla de funcionalidad, la cual tiene dos objetivos principales, mostrar los datos mandados a la base de datos de Firebase, provenientes de los sensores de humedad, temperatura, flama, **sensor4** y **sensor5**, que se instalaron; y a su vez, ser capaz de mandar dos números a la misma base de datos.
 
 ## Designer
-
+En el apartado visual de esta pantalla, además de las Labels agragadas para mostrar la información relevante, también se agregaron dos TextBox, para que el usuario pueda introducir los dos números a enviar, y un Button, que serviría para enviar dichos números a la base de datos.
+**IMAGEN DE PANTALLA - SCREEN 1 DESIGNER**
 
 ## Blocks
-
+En el apartado del código de esta pantalla, este se compone de solo dos Blocks para determinar su comportamiento, en el primero se indicó, si hay algún cambio en los datos en Firebase, estos se mostrarían en sus respectivas Labels; y, en el segundo, se definió que, cuando se le diera clik al Button, se tomarían los valores introducidos en ambas TextBox y, estas, se mandarían a la base de datos en un formato decimal.
+**IMAGEN BLOCK "WHEN FIREBASE"**
+**IMAGEN BLOCK "WHEN ENVIAR CLICK"**
