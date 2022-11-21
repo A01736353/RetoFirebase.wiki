@@ -79,17 +79,63 @@ Tal y como se puede apreciar, en este sistema se logran colocar todos los sensor
 
 Python es un lenguaje de programación de alto nivel creado en 1991. Es conocido por su facilidad de desarrollo gracias a su sintáxis, gran biblioteca de códigos, . Es modular, de código abierto y es utilizado en múltiples áreas de desarrollo, como análisis de datos, inteligencia artificial, desarrollo web, gráficos, videojuegos, etc. Puede también ser utilizado para el envío y lectura de datos por medio de bases de datos.
 
-En esta ocasión, utilizamos los códigos de Python para el envío de datos en conjunto con la base de datos generada en Firebase.
-
-## Envío de Datos
-
-Como segundo lenguaje se encuentra el uso de Python, junto con una IDE que soporte este lenguaje, para poder leer y escribir en la base de datos. En este caso en concreto utilizamos Replit como IDE, así como un código en lenguaje Python para enviar mensajes en la base de datos de Firebase. El código utilizado es el siguiente:
-
-
-
+En esta ocasión, utilizamos los códigos de Python para presentar una idea incial de como funciona el envío y la lectura de datos.
 
 ## Lectura de Datos
 
-El código generado para la lectura de datos se muestra a continuación:
+Antes de siquiera penssar en enviar información, lo primero es crear un repositorio para dichos datos, desde el cual se podrá observar toda la información recabada; para esto, se utilizaron las siguientes piezas de código:
 
----------------INSERTAR CODIGO--------------
+`import paho.mqtt.client as paho`
+
+_Donde se importó la librería "paho.mqtt.client", permitiendo así el uso de funcionalidades IoT soportadas por MQTT_
+
+`def on_subscribe(client, userdata, mid, granted_qos):
+    print("Subscribed: "+str(mid)+" "+str(granted_qos))`
+
+_Donde se crea una función que se encarga de imprimir un mensaje indicando que se creó/suscribió a un espacio para mandar datos_
+
+`def on_message(client, userdata, msg):
+    print(msg.topic+" "+str(msg.qos)+" "+str(msg.payload))`
+
+_Donde se crea una función que se encarga de imprimir cada uno de los datos mandados al espacio suscrito, permitiendo así la lectura de estos_
+
+`client = paho.Client()
+client.on_subscribe = on_subscribe
+client.on_message = on_message
+client.connect("broker.mqttdashboard.com", 1883)
+client.subscribe("guerrac/velocidad", qos=1)
+client.loop_forever()`
+
+_Donde se llama a las funciones definidas anteriormente; se hace una conexión con el Broker, que permite la entrada de datos enviados; y se crea el canal "guerrac/velocidad", que servirá como el repositario de datos, permitiendo la lectura de estos en tiempo real_
+
+## Envío de Datos
+
+Ya teniendo un espacio en el cuál mandar datos, se puede proseguir al envío de estos, por lo que se usaron las siguientes secciónes de cógido:
+
+`import paho.mqtt.client as paho
+from random import randint
+import time
+import psutil`
+
+_Donde se importan todas las librerias relevantes, como "paho.mqtt.client", "randint", "time" y "psutil", siendo las útlimas tres útiles para generar valores aleatorios_
+
+`def on_publish(client, userdata, mid):
+    print("mid: "+str(mid))`
+
+_Donde se crea una función que imprime el valor de "mid" actual, que, en este caso, representaría la cantidad de datos que se han enviado_
+
+`client = paho.Client()
+client.on_publish = on_publish
+client.connect("broker.mqttdashboard.com", 1883)
+client.loop_start()`
+
+_Donde se llama la función definida anteriormente; y se conecta al Broker, que permite la salida de datos creados, para así poderlos mandar al espacio deseado_
+
+`while True:
+    temperature = randint(1,30)
+    (rc, mid) = client.publish("guerrac/velocidad",
+    str(temperature), qos=1)
+    print(temperature)
+    time.sleep(30)`
+
+_Donde se crea un ciclo que se repetirá indefinidamente, para mandar datos de forma continua; se crea una variable llamada "temperatura", que tendrá un valor aleatorio del 1 al 30; se indica que dicho valor será publicado en el repositorio "guerrac/velocidad", dato que podrá leerse al útilizar el código visto en la sección anterior; se imprime el valor de temperatura envíado, útil para confirmar si son nuestros datos lo que se están enviando; y, finalmente, se da un tiempo de 30 segundos entre dato y dato enviado_
