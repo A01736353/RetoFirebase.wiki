@@ -55,14 +55,16 @@ Este sensor permite medir los parámetros de temperatura y humedad presentes en 
 
 ## Sensor de Fuerza
 
+El objetivo de este sensor es, como su nombre lo indica, sentir la fuerza aplicada a una membrana la cual cambia su resistencia interna y su presión. Puede medir así una fuerza proporcional a la presión aplicada sobre este, midiendo una presión de 100KΩ hasta 200Ω.
 
 
 ## Sensor de Presencia
 
-
+El sensor de presencia, o pasivo infrarrojo, tiene como objetivo detectar el movimiento mediante una lectura de radiación infrarroja que emiten todos los cuerpos proporcionalmente a su temperatura. De esta forma, es posible medir el movimiento que ocurre frente al sensor si se utilizan dos medidores infrarrojos y cada uno arroja señales distintas.
 
 ## Sensor de Luminosidad
 
+El sensor de luminosidad, o foto-resistor, se encarga de medir la cantidad de luz que recibe y transformar este valor en el de su resistencia eléctrica, lo que permite medir la iluminación que existe en un ambiente. En conjunto con el uso de resistencias, este sensor es de suma utilidad para modificar parámetros o simplemente medir la luminosidad en ambientes controlados o naturales.
 
 ## Conexión realizada
 
@@ -71,19 +73,19 @@ Para comprobar el funcionamiento de los sensores, fue importante llevar a cabo u
 <img src="https://media.istockphoto.com/id/1147544807/vector/thumbnail-image-vector-graphic.jpg?s=612x612&w=0&k=20&c=rnCKVbdxqkjlcs3xH87-9gocETqpspHFXu5dIGB4wuM=" width=40% height=40%>
 
 
-Tal y como se puede apreciar, en este sistema se logran colocar todos los sensores necesarios. De la misma forma, utilizamos cables macho-hembra, macho-macho y hembra-hembra.
+Tal y como se puede apreciar, en este sistema se logran colocar todos los sensores necesarios. De la misma forma, utilizamos cables macho-hembra, macho-macho y hembra-hembra para llevar a cabo las conexiones. La colocación de los sensores es igualmente importante, pues en conjunto con el código, de esta depende el resultado.
 
 # Python
 
 ## ¿Qué es?
 
-Python es un lenguaje de programación de alto nivel creado en 1991. Es conocido por su facilidad de desarrollo gracias a su sintáxis, gran biblioteca de códigos, . Es modular, de código abierto y es utilizado en múltiples áreas de desarrollo, como análisis de datos, inteligencia artificial, desarrollo web, gráficos, videojuegos, etc. Puede también ser utilizado para el envío y lectura de datos por medio de bases de datos.
+Python es un lenguaje de programación de alto nivel creado en 1991. Es conocido por su facilidad de desarrollo gracias a su sintaxis, gran biblioteca de códigos, . Es modular, de código abierto y es utilizado en múltiples áreas de desarrollo, como análisis de datos, inteligencia artificial, desarrollo web, gráficos, videojuegos, etc. Puede también ser utilizado para el envío y lectura de datos por medio de bases de datos.
 
 En esta ocasión, utilizamos los códigos de Python para presentar una idea incial de como funciona el envío y la lectura de datos.
 
 ## Lectura de Datos
 
-Antes de siquiera penssar en enviar información, lo primero es crear un repositorio para dichos datos, desde el cual se podrá observar toda la información recabada; para esto, se utilizaron las siguientes piezas de código:
+Antes de siquiera pensar en enviar información, lo primero es crear un repositorio para dichos datos, desde el cual se podrá observar toda la información recabada; para esto, se utilizaron las siguientes piezas de código:
 
 `import paho.mqtt.client as paho`
 
@@ -138,4 +140,4 @@ _Donde se llama la función definida anteriormente; y se conecta al Broker, que 
     print(temperature)
     time.sleep(30)`
 
-_Donde se crea un ciclo que se repetirá indefinidamente, para mandar datos de forma continua; se crea una variable llamada "temperatura", que tendrá un valor aleatorio del 1 al 30; se indica que dicho valor será publicado en el repositorio "guerrac/velocidad", dato que podrá leerse al útilizar el código visto en la sección anterior; se imprime el valor de temperatura envíado, útil para confirmar si son nuestros datos lo que se están enviando; y, finalmente, se da un tiempo de 30 segundos entre dato y dato enviado_
+_Donde se crea un ciclo que se repetirá indefinidamente, para mandar datos de forma continua; se crea una variable llamada "temperatura", que tendrá un valor aleatorio del 1 al 30; se indica que dicho valor será publicado en el repositorio "guerrac/velocidad", dato que podrá leerse al utilizar el código visto en la sección anterior; se imprime el valor de temperatura enviado, útil para confirmar si son nuestros datos lo que se están enviando; y, finalmente, se da un tiempo de 30 segundos entre dato y dato enviado_
