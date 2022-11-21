@@ -1,8 +1,9 @@
-# Contenidos 
+# CONTENIDOS 
 
-- ESP32
-- Arduino
-- Lectura de sensores
+* [ESP32](https://github.com/A01736353/RetoFirebase/wiki/Aplicaci%C3%B3n-IoT#esp32)
+* [Arduino](https://github.com/A01736353/RetoFirebase/wiki/Aplicaci%C3%B3n-IoT#arduino)
+* [Lectura de sensores](https://github.com/A01736353/RetoFirebase/wiki/Aplicaci%C3%B3n-IoT#lectura-de-sensores)
+* [Python](https://github.com/A01736353/RetoFirebase/wiki/Aplicaci%C3%B3n-IoT#python)
 
 
 # ESP32
@@ -29,7 +30,7 @@ Una vez dentro de la aplicación de Arduino IDE, nos dirigimos a la pestaña de 
 
 Siguiente a esto, instalamos las librerías correspondientes al ESP32. Para la situación actual, instaló la librería _, por _.
 
-## Codigo utilizado
+## Código utilizado
 
 Una vez instaladas las librerías, se necesitó de un código para transmitir los datos por medio del IoT a la base de datos de Firebase. Para ello ocupamos el siguiente código:
 
@@ -80,7 +81,7 @@ Python es un lenguaje de programación de alto nivel creado en 1991. Es conocido
 
 En esta ocasión, utilizamos los códigos de Python para el envío de datos en conjunto con la base de datos generada en Firebase.
 
-## Envio de Datos
+## Envío de Datos
 
 Como segundo lenguaje se encuentra el uso de Python, junto con una IDE que soporte este lenguaje, para poder leer y escribir en la base de datos. En este caso en concreto utilizamos Replit como IDE, así como un código en lenguaje Python para enviar mensajes en la base de datos de Firebase. El código utilizado es el siguiente:
 
