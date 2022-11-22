@@ -42,7 +42,7 @@ En el apartado del código de esta pantalla, este se compone de solo dos Blocks 
 
 # Pantalla - Screen 1
 
-Habiendo creado la pantalla de presentación de la aplicación, se prosiguió por la pantalla de funcionalidad, la cual tiene dos objetivos principales, mostrar los datos mandados a la base de datos de Firebase, provenientes de los sensores de humedad, temperatura, flama, **sensor4** y **sensor5**, que se instalaron; y a su vez, ser capaz de mandar dos números a la misma base de datos.
+Habiendo creado la pantalla de presentación de la aplicación, se prosiguió por la pantalla de funcionalidad, la cual tiene dos objetivos principales, mostrar los datos mandados a la base de datos de Firebase, provenientes de los sensores de humedad, temperatura, luz, fuerza y movimiento, que se instalaron; y a su vez, ser capaz de mandar dos números a la misma base de datos.
 
 ## Designer
 En el apartado visual de esta pantalla, además de las Labels agragadas para mostrar la información relevante, también se agregaron dos TextBox, para que el usuario pueda introducir los dos números a enviar, y un Button, que serviría para enviar dichos números a la base de datos.
