@@ -26,7 +26,9 @@ En este apartado tenemos las secciones de Blocks y Viewer. En la primera, es pos
 Una vez entendidos los elementos del MIT App Inventor, fue posible el diseño de la aplicación que sería utilizada para la transmisión de los datos. Haciendo uso de las herramientas, fue posible generar un diseño de la pantalla de presentación, la cual se mostraría al iniciar la aplicación, siendo su único objetivo el mostrar el nombre de la aplicación y los integrantes, sirviendo como una presentación antres de entrar al apartado funcional.
 
 ## Designer
-En el apartado visual de esta pantalla, al no buscar que haya interacción con el usuario, lo único que se hizo fue agregar varias Labels mostrando la información relevante (nombre de la aplicación, nombre y matrícula de los integrantes, y un "logo"); siendo lo único a denotar el uso de un Clock con un intervalo de 5 segundos, que toma relevancia en la siguiente sección.
+En el apartado visual de esta pantalla, al no buscar que haya inter
+acción con el usuario, lo único que se hizo fue agregar varias Labels mostrando la información relevante (nombre de la aplicación, nombre y matrícula de los integrantes, y un "logo"); siendo lo único a denotar el uso de un Clock con un intervalo de 5 segundos, que toma relevancia en la siguiente sección.
+![](![a](https://user-images.githubusercontent.com/93628856/203441239-0280e17f-9d9f-4136-b2c9-971bfb2c5298.png))
 **IMAGEN DE PANTALLA - PRESENTACIÓN DESIGNER**
 
 ## Blocks
