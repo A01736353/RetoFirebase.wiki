@@ -28,6 +28,9 @@ Una vez entendidos los elementos del MIT App Inventor, fue posible el diseño de
 ## Designer
 En el apartado visual de esta pantalla, al no buscar que haya inter
 acción con el usuario, lo único que se hizo fue agregar varias Labels mostrando la información relevante (nombre de la aplicación, nombre y matrícula de los integrantes, y un "logo"); siendo lo único a denotar el uso de un Clock con un intervalo de 5 segundos, que toma relevancia en la siguiente sección.
+
+![a](https://user-images.githubusercontent.com/93628856/203441646-4a4aa067-8001-49fb-b08c-85989455b9be.png)
+
 **IMAGEN DE PANTALLA - PRESENTACIÓN DESIGNER**
 
 ## Blocks
