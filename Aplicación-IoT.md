@@ -89,17 +89,17 @@ Antes de siquiera pensar en enviar información, lo primero es crear un reposito
 
 `import paho.mqtt.client as paho`
 
-_Donde se importó la librería "paho.mqtt.client", permitiendo así el uso de funcionalidades IoT soportadas por MQTT_
+_Donde se importó la librería "paho.mqtt.client", permitiendo así el uso de funcionalidades IoT soportadas por MQTT._
 
 `def on_subscribe(client, userdata, mid, granted_qos):
     print("Subscribed: "+str(mid)+" "+str(granted_qos))`
 
-_Donde se crea una función que se encarga de imprimir un mensaje indicando que se creó/suscribió a un espacio para mandar datos_
+_Donde se crea una función que se encarga de imprimir un mensaje indicando que se creó/suscribió a un espacio para mandar datos._
 
 `def on_message(client, userdata, msg):
     print(msg.topic+" "+str(msg.qos)+" "+str(msg.payload))`
 
-_Donde se crea una función que se encarga de imprimir cada uno de los datos mandados al espacio suscrito, permitiendo así la lectura de estos_
+_Donde se crea una función que se encarga de imprimir cada uno de los datos mandados al espacio suscrito, permitiendo así la lectura de estos._
 
 `client = paho.Client()
 client.on_subscribe = on_subscribe
@@ -108,36 +108,45 @@ client.connect("broker.mqttdashboard.com", 1883)
 client.subscribe("guerrac/velocidad", qos=1)
 client.loop_forever()`
 
-_Donde se llama a las funciones definidas anteriormente; se hace una conexión con el Broker, que permite la entrada de datos enviados; y se crea el canal "guerrac/velocidad", que servirá como el repositario de datos, permitiendo la lectura de estos en tiempo real_
+_Donde se llama a las funciones definidas anteriormente; se hace una conexión con el Broker, que permite la entrada de datos enviados; y se crea el canal "guerrac/velocidad", que servirá como el repositario de datos, permitiendo la lectura de estos en tiempo real._
 
 ## Envío de Datos
 
-Ya teniendo un espacio en el cuál mandar datos, se puede proseguir al envío de estos, por lo que se usaron las siguientes secciónes de cógido:
+Ya teniendo un espacio en el cuál mandar datos, se puede proseguir al envío de estos, por lo que se usaron las siguientes secciones de código:
 
-`import paho.mqtt.client as paho
+```
+import paho.mqtt.client as paho
 from random import randint
 import time
-import psutil`
+import psutil
+```
 
-_Donde se importan todas las librerias relevantes, como "paho.mqtt.client", "randint", "time" y "psutil", siendo las útlimas tres útiles para generar valores aleatorios_
+_Donde se importan todas las librerias relevantes, como "paho.mqtt.client", "randint", "time" y "psutil", siendo las últimas tres útiles para generar valores aleatorios._
 
-`def on_publish(client, userdata, mid):
-    print("mid: "+str(mid))`
+```
+def on_publish(client, userdata, mid):
+    print("mid: "+str(mid))
 
-_Donde se crea una función que imprime el valor de "mid" actual, que, en este caso, representaría la cantidad de datos que se han enviado_
+```
 
-`client = paho.Client()
+_Donde se crea una función que imprime el valor de "mid" actual, que, en este caso, representaría la cantidad de datos que se han enviado._
+
+```
+client = paho.Client()
 client.on_publish = on_publish
 client.connect("broker.mqttdashboard.com", 1883)
-client.loop_start()`
+client.loop_start()
+```
 
-_Donde se llama la función definida anteriormente; y se conecta al Broker, que permite la salida de datos creados, para así poderlos mandar al espacio deseado_
+_Donde se llama la función definida anteriormente; y se conecta al Broker, que permite la salida de datos creados, para así poderlos mandar al espacio deseado._
 
-`while True:
+```
+while True:
     temperature = randint(1,30)
     (rc, mid) = client.publish("guerrac/velocidad",
     str(temperature), qos=1)
     print(temperature)
-    time.sleep(30)`
+    time.sleep(30)
+```
 
-_Donde se crea un ciclo que se repetirá indefinidamente, para mandar datos de forma continua; se crea una variable llamada "temperatura", que tendrá un valor aleatorio del 1 al 30; se indica que dicho valor será publicado en el repositorio "guerrac/velocidad", dato que podrá leerse al utilizar el código visto en la sección anterior; se imprime el valor de temperatura enviado, útil para confirmar si son nuestros datos lo que se están enviando; y, finalmente, se da un tiempo de 30 segundos entre dato y dato enviado_
+_Donde se crea un ciclo que se repetirá indefinidamente, para mandar datos de forma continua; se crea una variable llamada "temperatura", que tendrá un valor aleatorio del 1 al 30; se indica que dicho valor será publicado en el repositorio "guerrac/velocidad", dato que podrá leerse al utilizar el código visto en la sección anterior; se imprime el valor de temperatura enviado, útil para confirmar si son nuestros datos lo que se están enviando; y, finalmente, se da un tiempo de 30 segundos entre dato y dato enviado._
