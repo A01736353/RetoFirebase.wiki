@@ -18,12 +18,13 @@ MIT App Inventor cuenta con una interfaz un tanto intuitiva para su desarrollo d
 ### Designer
 En la parte central e inferior de la aplicación se encuentra la interfaz del Designer si esta está seleccionada. Como secciones posee Palette, Viewer, Componentes y Properties. En el caso de la Palette, aquí es posible crear los elementos de la interfaz; en Viewer se puede añadir cada uno de estos, mover de lugar gráficamente y seleccionar elementos para modificarlos en la pestaña de Properties. En la sección de Components se tiene la distribución jerárquica de los elementos, con el fin de que estos se muevan de lugar de acuerdo a su correspondencia.
 
-![image](https://user-images.githubusercontent.com/93628856/203442201-a256eb6b-fa41-4f6e-88d8-a5e5efd6171f.png)
+<img src="https://user-images.githubusercontent.com/93628856/203442201-a256eb6b-fa41-4f6e-88d8-a5e5efd6171f.png" width=55% height=55%>
 
 ### Blocks
 En este apartado tenemos las secciones de Blocks y Viewer. En la primera, es posible generar los bloques tanto con opciones predeterminadas como en base a los elementos de la pantalla seleccionada. Estos pueden ser arrastrados al Viewer, donde se pueden colocar en conjunto.
 
-![image](https://user-images.githubusercontent.com/93628856/203442255-0536e122-7186-4307-a740-95b376205300.png)
+<img src="https://user-images.githubusercontent.com/93628856/203442255-0536e122-7186-4307-a740-95b376205300.png" width=55% height=55%>
+
 
 # Pantalla - Presentación
 
@@ -33,12 +34,12 @@ Una vez entendidos los elementos del MIT App Inventor, fue posible el diseño de
 En el apartado visual de esta pantalla, al no buscar que haya inter
 acción con el usuario, lo único que se hizo fue agregar varias Labels mostrando la información relevante (nombre de la aplicación, nombre y matrícula de los integrantes, y un "logo"); siendo lo único a denotar el uso de un Clock con un intervalo de 5 segundos, que toma relevancia en la siguiente sección.
 
-![image](https://user-images.githubusercontent.com/93628856/203441929-ee510fb7-0c7e-43ed-8289-f21e2a81105e.png)
+<img src="https://user-images.githubusercontent.com/93628856/203441929-ee510fb7-0c7e-43ed-8289-f21e2a81105e.png" width=55% height=55%>
 
 ## Blocks
 En el apartado del código de esta pantalla, este se compone de solo dos Blocks para determinar su comprtamiento, en el primero se indicó que, cuando se inicializara la aplicación en la pantalla de presentación, el Clock que agregamos se activaría; y, en el segundo, se definió que, cuando Clock terminase su tiempo, se pasaría a la pantalla de funcionalidad Screen 1.
 
-![image](https://user-images.githubusercontent.com/93628856/203442079-9fbe8716-9f23-4103-bd9d-f68980004f4c.png)
+<img src="https://user-images.githubusercontent.com/93628856/203442079-9fbe8716-9f23-4103-bd9d-f68980004f4c.png" width=55% height=55%>
 
 # Pantalla - Screen 1
 
@@ -47,9 +48,9 @@ Habiendo creado la pantalla de presentación de la aplicación, se prosiguió po
 ## Designer
 En el apartado visual de esta pantalla, además de las Labels agragadas para mostrar la información relevante, también se agregaron dos TextBox, para que el usuario pueda introducir los dos números a enviar, y un Button, que serviría para enviar dichos números a la base de datos.
 
-![image](https://user-images.githubusercontent.com/93628856/203444066-4d2eea75-e1bd-4c00-8f6b-067e42ef39b2.png)
+<img src="https://user-images.githubusercontent.com/93628856/203444066-4d2eea75-e1bd-4c00-8f6b-067e42ef39b2.png" width=55% height=55%>
 
 ## Blocks
 En el apartado del código de esta pantalla, este se compone de solo dos Blocks para determinar su comportamiento, en el primero se indicó, si hay algún cambio en los datos en Firebase, estos se mostrarían en sus respectivas Labels; y, en el segundo, se definió que, cuando se le diera clik al Button, se tomarían los valores introducidos en ambas TextBox y, estas, se mandarían a la base de datos en un formato decimal.
 
-![image](https://user-images.githubusercontent.com/93628856/203444243-106338b5-3b05-43bc-b2a2-c7cadfd83892.png)
+<img src="https://user-images.githubusercontent.com/93628856/203444243-106338b5-3b05-43bc-b2a2-c7cadfd83892.png" width=55% height=55%>
