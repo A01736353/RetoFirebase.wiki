@@ -24,4 +24,9 @@ por parte de Google. Se decidió tomar esta opción gracias a que:
 
 # Configuración de Firebase
 
-Una vez dentro del proyecto, es posible encontrar la dirección de ---------------- en el apartado de ------------------------. Esta sirve para --------------------------
+Una vez dentro del proyecto, es posible encontrar la dirección de ---------------- en el apartado de ------------------------. Esta sirve para 
+
+
+Una vez en la consola de Firebase nos encontramos con las categorías de Proyecto: Compilación, Lanzamiento y Supervisión, Analytics y Participación.
+
+--------------------------
