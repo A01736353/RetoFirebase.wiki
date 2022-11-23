@@ -32,20 +32,33 @@ Siguiente a esto, instalamos las librerías correspondientes al ESP32. Para la s
 
 ## Código utilizado
 
-Una vez instaladas las librerías, se necesitó de un código para transmitir los datos por medio del IoT a la base de datos de Firebase. Para ello ocupamos el siguiente código:
+Una vez instaladas las librerías, se necesitó de un código para transmitir los datos por medio del IoT a la base de datos de Firebase. El código completo puede ser consultado aquí.
+
+A continuación se explica el funcionamiento de este:
 
 ```
-//insertar codigo
+#include <esp_wpa2.h>
+#include <WiFi.h>
+#include <Firebase_ESP_Client.h>
+#include <addons/TokenHelper.h>
+#include "Arduino.h"
+#include "addons/RTDBHelper.h"
+
+#include "DHT.h"
+#define DHTPIN 4
+#define DHTTYPE DHT11   // DHT 11
+#define LIGHT_SENSOR_PIN 36 // ESP32 pin GIOP36 (ADC0)
+#define FORCE_SENSOR_PIN 36 // ESP32 pin GIOP36 (ADC0): the FSR and 10K pulldown are connected to A0
 ```
 
-A continuación se explica el uso de este:
+_Con el comando `include` es posible declarar las bibliotecas y archivos utilizados ._
 
-
-
-
-
-
-
+```
+const char* ssid = "Tec";
+#define EAP_IDENTITY "a01234567@tec.mx"
+#define EAP_PASSWORD "contraseña"
+```
+_Aquí se declaran los datos de inicio de sesión de la base de datos._
 
 
 # Lectura de sensores
