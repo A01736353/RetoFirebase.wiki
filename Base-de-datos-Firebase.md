@@ -8,8 +8,7 @@
 
 Como primer paso de este proyecto final (o reto), se tuvo que llevar a cabo la creación de una base de datos en una plataforma que permitiese almacenar estos datos, hacer pruebas con ellos, y que tuviera compatibilidad con los sistemas que se utilizarían más adelante en las pruebas.
 
-En este caso en específico, se optó por usar Firebase, la cual es un conjunto de herramientas para la creación de bases de datos y almacenamiento de datos 
-por parte de Google. Se decidió tomar esta opción gracias a que:
+En este caso en específico, se optó por usar Firebase, la cual es un conjunto de herramientas para la creación de bases de datos y almacenamiento de datos por parte de Google. Se decidió tomar esta opción gracias a que:
 
 - Es una plataforma **gratuita**, por lo que no es necesario pagar para acceder a sus servicios.
 - Es una plataforma **compatible** con las herramientas posteriores (**Python, Arduino y AppInventor**)
@@ -19,7 +18,13 @@ por parte de Google. Se decidió tomar esta opción gracias a que:
 
 - Como primer paso se accedió a [**Firebase**](https://firebase.google.com/?hl=es) y se inició sesión con la cuenta institucional
 - Una vez realizado este paso, se hizo clic en "Comenzar" y "Crear un proyecto" respectivamente
+
+<img src="https://user-images.githubusercontent.com/118225979/203665001-c9645b0d-7743-48a0-8811-7819c7d938e9.png" width=70% height=70%>
+
 - Aquí se asignó un nombre del proyecto, un identificador único y se seleccionó como organización de Google Cloud a itesm.mx
+
+<img src="https://user-images.githubusercontent.com/118225979/203665072-1c32f8d7-a38e-4852-a67b-a3225c0c1ec7.png" width=70% height=70%>
+
 - Se desactivó la opción de Google Analytics así como las funciones experimentales.
 
 # Configuración de Firebase
@@ -40,3 +45,8 @@ config = {`
 ```
 
 _Esta se utilizará para enviar las instrucciones de los códigos a la base de datos de Firebase._
+
+Ahora, en la pestaña de Autenticación, y en Sign Method, se habilitan los proveedores de acceso mediante correo electrónico y de forma anónima.
+
+<img src="https://user-images.githubusercontent.com/118225979/203664568-363d37bc-7cb3-4d34-868e-b0b469660f55.png" width=70% height=70%>
+
