@@ -34,6 +34,12 @@ Siguiente a esto, instalamos las librerías correspondientes al ESP32. Para la s
 
 Una vez instaladas las librerías, se necesitó de un código para transmitir los datos por medio del IoT a la base de datos de Firebase. Para ello ocupamos el siguiente código:
 
+```
+//insertar codigo
+```
+
+A continuación se explica el uso de este:
+
 
 
 
