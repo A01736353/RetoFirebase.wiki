@@ -24,9 +24,19 @@ por parte de Google. Se decidió tomar esta opción gracias a que:
 
 # Configuración de Firebase
 
-Una vez dentro del proyecto, es posible encontrar la dirección de ---------------- en el apartado de ------------------------. Esta sirve para 
+Una vez en la consola de Firebase, es posible encontrar la información necesaria para la configuración de nuestra base de datos en la sección de _____. De forma específica, la configuración del proyecto actual es: 
 
+```
+config = {`
+"apiKey": "AIzaSyCkZtABLrWDkAvyqf8IRr5s3kIwp724vXo",
+"authDomain": "corintios-5023e.firebaseapp.com",
+"databaseURL": "https://corintios-b5b06-default-rtdb.firebaseio.com",
+"projectId": "corintios-5023e",
+"storageBucket": "corintios-5023e.appspot.com",
+"messagingSenderId": "65486733713",
+"appId": "1:65486733713:web:cbe0776a0cf8fadefbda30",
+"measurementId": "G-SBB7DD27KG"
+}
+```
 
-Una vez en la consola de Firebase nos encontramos con las categorías de Proyecto: Compilación, Lanzamiento y Supervisión, Analytics y Participación.
-
---------------------------
+_Esta se utilizará para enviar las instrucciones de los códigos a la base de datos de Firebase._
