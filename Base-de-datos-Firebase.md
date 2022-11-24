@@ -1,7 +1,7 @@
 # CONTENIDOS
 
-* [Creación de una Base de Datos](https://github.com/A01736353/RetoFirebase/wiki/Base-de-datos-Firebase#creaci%C3%B3n-de-la-base-de-datos)
-* [Proceso de Creación](https://github.com/A01736353/RetoFirebase/wiki/Base-de-datos-Firebase#proceso-de-la-creaci%C3%B3n-de-la-base-de-datos)
+* [Creación de una Base de Datos](https://github.com/A01736353/RetoFirebase/wiki/Base-de-datos-Firebase#creaci%C3%B3n-de-una-base-de-datos)
+* [Proceso de Creación](https://github.com/A01736353/RetoFirebase/wiki/Base-de-datos-Firebase#proceso-de-creaci%C3%B3n)
 * [Configuración de Firebase](https://github.com/A01736353/RetoFirebase/wiki/Base-de-datos-Firebase#configuraci%C3%B3n-de-firebase)
 
 # Creación de una Base de Datos
