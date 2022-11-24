@@ -77,9 +77,9 @@ Este sensor permite medir los parámetros de temperatura y humedad presentes en 
 El objetivo de este sensor es, como su nombre lo indica, sentir la fuerza aplicada a una membrana la cual cambia su resistencia interna y su presión. Puede medir así una fuerza proporcional a la presión aplicada sobre este, midiendo una presión de 100KΩ hasta 200Ω.
 
 
-## Sensor de Presencia
+## Sensor de Movimiento
 
-El sensor de presencia, o pasivo infrarrojo, tiene como objetivo detectar el movimiento mediante una lectura de radiación infrarroja que emiten todos los cuerpos proporcionalmente a su temperatura. De esta forma, es posible medir el movimiento que ocurre frente al sensor si se utilizan dos medidores infrarrojos y cada uno arroja señales distintas.
+El sensor de movimiento, o pasivo infrarrojo, tiene como objetivo detectar el movimiento mediante una lectura de radiación infrarroja que emiten todos los cuerpos proporcionalmente a su temperatura. De esta forma, es posible medir el movimiento que ocurre frente al sensor si se utilizan dos medidores infrarrojos y cada uno arroja señales distintas.
 
 ## Sensor de Luminosidad
 
@@ -100,72 +100,84 @@ Tal y como se puede apreciar, en este sistema se logran colocar todos los sensor
 
 Python es un lenguaje de programación de alto nivel creado en 1991. Es conocido por su facilidad de desarrollo gracias a su sintaxis, gran biblioteca de códigos, . Es modular, de código abierto y es utilizado en múltiples áreas de desarrollo, como análisis de datos, inteligencia artificial, desarrollo web, gráficos, videojuegos, etc. Puede también ser utilizado para el envío y lectura de datos por medio de bases de datos.
 
-En esta ocasión, utilizamos los códigos de Python para presentar una idea incial de como funciona el envío y la lectura de datos.
+En esta ocasión, utilizamos los códigos de Python para hacer lo siguiente:
+* Leer la información mandada a la base de datos, más en específico la que corresponde el campo "Número"
+* Evaluar dicho dato y ver si, este, es mayor a 9
+* En caso de ser mayor, el código deberá ser capaz de modificar el campo "Usuario" a "Elemento mayor a 9"
+
+## Acceder a Fyrebase
+
+Antes de siquiera poder pensar en leer y enviar información, lo primero es crear un código que nos permita acceder a la base de datos; para esto, se utilizaron las siguientes piezas de código:
+
+`import pyrebase`
+
+_Donde se importó la librería "pyrebase", que nos brinda las funcionalidades necesarias para interactuar con la base de datos en Fyrebase_
+
+```
+config = {
+"apiKey": "AIzaSyCkZtABLrWDkAvyqf8IRr5s3kIwp724vXo",
+"authDomain": "corintios-5023e.firebaseapp.com",
+"databaseURL": "https://corintios-5023e-default-rtdb.firebaseio.com/",
+"projectId": "corintios-5023e",
+"storageBucket": "corintios-5023e.appspot.com",
+"messagingSenderId": "65486733713",
+"appId": "1:65486733713:web:cbe0776a0cf8fadefbda30",
+"measurementId": "G-SBB7DD27KG"
+}
+```
+_Donde se agregan todos lo aspectos necesarios para que se acceda a NUESTRA base de datos en Fyrebase, como apiKey, databaseURL, etc._
+
+```
+firebase = pyrebase.initialize_app(config)
+#accesing database in firebase
+db = firebase.database()
+```
+
+_Donde se inicializa el acceso a nuestra base de datos_
 
 ## Lectura de Datos
 
-Antes de siquiera pensar en enviar información, lo primero es crear un repositorio para dichos datos, desde el cual se podrá observar toda la información recabada; para esto, se utilizaron las siguientes piezas de código:
+Ya habiendo accedido a la base de datos toca leer los datos que nos conciernen; para esto, se utilizaron las siguientes piezas de código:
 
-`import paho.mqtt.client as paho`
+`all_users = db.child("app_inventor").get()`
 
-_Donde se importó la librería "paho.mqtt.client", permitiendo así el uso de funcionalidades IoT soportadas por MQTT._
+_Donde se crea una variable llamada "all_users" que almacena todos los campos almacenados en la sección "app_inventor" de nuestra base de datos_
 
-`def on_subscribe(client, userdata, mid, granted_qos):
-    print("Subscribed: "+str(mid)+" "+str(granted_qos))`
+```
+i = 0
+for users in all_users.each():
+    if (i == 4):
+        break
+    print(users.val())
+    i = i + 1
+```
 
-_Donde se crea una función que se encarga de imprimir un mensaje indicando que se creó/suscribió a un espacio para mandar datos._
+_Donde se crea un ciclo para leer cada dato guardado en "all_users" y lo almacena en "users"; cabe mencionar que, el contador, se hizo para poder asegurar que, el ultimo dato leído, sea el correspondiente al campo "Número" para, así, asegurar que se trabaja con lo que nos concierne_
 
-`def on_message(client, userdata, msg):
-    print(msg.topic+" "+str(msg.qos)+" "+str(msg.payload))`
+```
+num = int(users.val())
+print("Valor de Número: ")
+print(num)
+```
 
-_Donde se crea una función que se encarga de imprimir cada uno de los datos mandados al espacio suscrito, permitiendo así la lectura de estos._
-
-`client = paho.Client()
-client.on_subscribe = on_subscribe
-client.on_message = on_message
-client.connect("broker.mqttdashboard.com", 1883)
-client.subscribe("guerrac/velocidad", qos=1)
-client.loop_forever()`
-
-_Donde se llama a las funciones definidas anteriormente; se hace una conexión con el Broker, que permite la entrada de datos enviados; y se crea el canal "guerrac/velocidad", que servirá como el repositario de datos, permitiendo la lectura de estos en tiempo real._
+_Donde el valor guardado en "users", que es un string, se convierte en un int para que se pueda trabajar con él_
 
 ## Envío de Datos
 
-Ya teniendo un espacio en el cuál mandar datos, se puede proseguir al envío de estos, por lo que se usaron las siguientes secciones de código:
+Ya teniendo almacenado el valor que nos importa, solo falta analizarlo y, si es el caso, modificar la base de datos; para esto, se utilizaron la siguiente pieza de código:
 
 ```
-import paho.mqtt.client as paho
-from random import randint
-import time
-import psutil
+if (num > 9):
+    db.child("app_inventor").update({"Usuario":"Elemento mayor a 9"})
+    print("Actualizado")
+else:
+    print("No Actualizado")
 ```
 
-_Donde se importan todas las librerias relevantes, como "paho.mqtt.client", "randint", "time" y "psutil", siendo las últimas tres útiles para generar valores aleatorios._
+_Donde se hace un condicional que checa si, "num" es mayor a 9; si sí, se accede al campo usuario y se modifica su contenido al texto "Elemento mayor a 9"; si no, no modifica nada en la base de datos_
 
-```
-def on_publish(client, userdata, mid):
-    print("mid: "+str(mid))
+## Prueba de Ejecución
 
-```
+### Número Menor a 9
 
-_Donde se crea una función que imprime el valor de "mid" actual, que, en este caso, representaría la cantidad de datos que se han enviado._
-
-```
-client = paho.Client()
-client.on_publish = on_publish
-client.connect("broker.mqttdashboard.com", 1883)
-client.loop_start()
-```
-
-_Donde se llama la función definida anteriormente; y se conecta al Broker, que permite la salida de datos creados, para así poderlos mandar al espacio deseado._
-
-```
-while True:
-    temperature = randint(1,30)
-    (rc, mid) = client.publish("guerrac/velocidad",
-    str(temperature), qos=1)
-    print(temperature)
-    time.sleep(30)
-```
-
-_Donde se crea un ciclo que se repetirá indefinidamente, para mandar datos de forma continua; se crea una variable llamada "temperatura", que tendrá un valor aleatorio del 1 al 30; se indica que dicho valor será publicado en el repositorio "guerrac/velocidad", dato que podrá leerse al utilizar el código visto en la sección anterior; se imprime el valor de temperatura enviado, útil para confirmar si son nuestros datos lo que se están enviando; y, finalmente, se da un tiempo de 30 segundos entre dato y dato enviado._
+### Número Mayor a 9
