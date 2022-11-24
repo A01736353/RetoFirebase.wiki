@@ -32,7 +32,7 @@ Siguiente a esto, instalamos las librerías correspondientes al ESP32. Para la s
 
 ## Código utilizado
 
-Una vez instaladas las librerías, se necesitó de un código para transmitir los datos por medio del IoT a la base de datos de Firebase. El código completo puede ser consultado aquí.
+Una vez instaladas las librerías, se necesitó de un código para transmitir los datos por medio del IoT a la base de datos de Firebase. El código completo puede ser consultado haciendo clic aquí.
 
 A continuación se explica el funcionamiento de este:
 
@@ -240,6 +240,9 @@ void loop() {
 ```
 
 _En la sección `void loop()`, por su parte, se ejecutan las instrucciones que se llevarán a cabo indefinidamente. En esta sección se leen los sensores y se envía la información a la aplicación y al cátodo común de 7 segmentos en caso de que el código pueda conectarse satisfactoriamente a ellos. Si no se puede enviar los datos, se imprime el error que lo ocasionó._
+
+Como notas finales del código:
+- Es importante que las variables utilizadas no tengan un acento, puesto que, en caso de tenerlo, puede interferir en el funcionamiento del código, llegando a impedir la impresión (en el cátodo de 7 segmentos) de la variable ingresada en la aplicación, por ejemplo.
 
 # Lectura de sensores
 
