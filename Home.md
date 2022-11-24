@@ -14,7 +14,7 @@ A continuación se enlistan los contenidos de la wiki. Puedes hacer clic para ac
 
 - [Aplicación IoT](https://github.com/A01736353/RetoFirebase/wiki/Aplicaci%C3%B3n-IoT)
 
-- [Base de datos Firebase](https://github.com/A01736353/RetoFirebase/wiki/Base-de-Datos---FireBase)
+- [Base de datos Firebase](https://github.com/A01736353/RetoFirebase/wiki/Base-de-datos-Firebase)
 
 - [MIT App Inventor](https://github.com/A01736353/RetoFirebase/wiki/MIT-App-Inventor)
 
