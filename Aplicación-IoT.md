@@ -89,9 +89,157 @@ DHT dht(DHTPIN, DHTTYPE);
 ```
 _Aquí se declaran las variables utilizadas._
 
+```
+void setup() {
+    Serial.begin(115200);
+    delay(1);
+    Serial.println(F("DHTxx test!"));
+    pinMode(PIN_TO_SENSOR, INPUT); // set ESP32 pin to input mode to read value from OUTPUT pin of sensor
+    dht.begin();
+
+    Serial.println();
+    Serial.print("Connecting to ");
+    Serial.println(ssid);
+
+    // WPA2 enterprise magic starts here
+    WiFi.disconnect(true);
+    WiFi.mode(WIFI_STA);   //init wifi mode
+    //esp_wifi_set_mac(ESP_IF_WIFI_STA, &masterCustomMac[0]);
+    Serial.print("MAC >> ");
+    Serial.println(WiFi.macAddress());
+    Serial.printf("Connecting to WiFi: %s ", ssid);
+    //esp_wifi_sta_wpa2_ent_set_ca_cert((uint8_t *)incommon_ca, strlen(incommon_ca) + 1);
+    esp_wifi_sta_wpa2_ent_set_identity((uint8_t *)EAP_IDENTITY, strlen(EAP_IDENTITY));
+    esp_wifi_sta_wpa2_ent_set_username((uint8_t *)EAP_IDENTITY, strlen(EAP_IDENTITY));
+    esp_wifi_sta_wpa2_ent_set_password((uint8_t *)EAP_PASSWORD, strlen(EAP_PASSWORD));
+    //esp_wpa2_config_t configW = WPA2_CONFIG_INIT_DEFAULT();
+    //esp_wifi_sta_wpa2_ent_enable(&configW);
+    esp_wifi_sta_wpa2_ent_enable();
+    // WPA2 enterprise magic ends here
+
+
+    WiFi.begin(ssid);
+
+    while (WiFi.status() != WL_CONNECTED) {
+        delay(500);
+        Serial.print(".");
+    }
+
+    Serial.println("");
+    Serial.println("WiFi connected");
+    Serial.println("IP address: ");
+    Serial.println(WiFi.localIP());
+
+///* Assign the api key (required) */
+  config.api_key = API_KEY;
+
+  /* Assign the RTDB URL (required) */
+  config.database_url = DATABASE_URL;
+
+  /* Sign up */
+  if (Firebase.signUp(&config, &auth, "", "")){
+    Serial.println("ok");
+    signupOK = true;
+  }
+  else{
+    Serial.printf("%s\n", config.signer.signupError.message.c_str());
+  }
+
+  /* Assign the callback function for the long running token generation task */
+  config.token_status_callback = tokenStatusCallback; //see addons/TokenHelper.h
+
+  Firebase.begin(&config, &auth);
+  Firebase.reconnectWiFi(true);
+}
+```
 _En la sección `void setup()` se configuran las instrucciones iniciales ejecutadas al iniciar el programa. En este caso esto es el encendido del WiFi, y la conexión y autenticación a la base de datos._
 
-_En la sección `void loop()` se ejecutan las instrucciones que se llevarán a cabo indefinidamente. En esta sección se leen los sensores y se envía la información a la aplicación y al cátodo común de 7 segmentos._
+
+```
+void loop() {
+
+    pinStatePrevious = pinStateCurrent; // store old state
+    pinStateCurrent = digitalRead(PIN_TO_SENSOR);   // read new state
+  
+    int analogValue = analogRead(LIGHT_SENSOR_PIN);
+    int analogReading = analogRead(FORCE_SENSOR_PIN);
+   
+    float h = dht.readHumidity();
+    // Read temperature as Celsius (the default)
+    float t = dht.readTemperature();
+    // Read temperature as Fahrenheit (isFahrenheit = true)
+    float f = dht.readTemperature(true);
+  
+    // Compute heat index in Fahrenheit (the default)
+    float hif = dht.computeHeatIndex(f, h);
+    // Compute heat index in Celsius (isFahreheit = false)
+    float hic = dht.computeHeatIndex(t, h, false);
+  
+    if (Firebase.ready() && signupOK && (millis() - sendDataPrevMillis > 15000 || sendDataPrevMillis == 0)) {
+    sendDataPrevMillis = millis();
+    // Write an Int number on the database path test/int
+    if (Firebase.RTDB.setInt(&fbdo, "app_inventor/Luz", analogValue)){
+      Serial.println("PASSED");
+      Serial.println("PATH: " + fbdo.dataPath());
+      Serial.println("TYPE: " + fbdo.dataType());
+
+    }
+    else {
+      Serial.println("FAILED");
+      Serial.println("REASON: " + fbdo.errorReason());
+    }
+    //count++;
+    if (Firebase.RTDB.setFloat(&fbdo, "app_inventor/Humedad", h)){
+      Serial.println("PASSED");
+      Serial.println("PATH: " + fbdo.dataPath());
+      Serial.println("TYPE: " + fbdo.dataType());
+    }
+    else {
+      Serial.println("FAILED");
+      Serial.println("REASON: " + fbdo.errorReason());
+    }
+    // Write an Float number on the database path test/float
+    if (Firebase.RTDB.setFloat(&fbdo, "app_inventor/Temperatura",hic )){
+      Serial.println("PASSED");
+      Serial.println("PATH: " + fbdo.dataPath());
+      Serial.println("TYPE: " + fbdo.dataType());
+    }
+    else {
+      Serial.println("FAILED");
+      Serial.println("REASON: " + fbdo.errorReason());
+    }
+
+   // Write an Int number on the database path test/int
+    if (Firebase.RTDB.setInt(&fbdo, "app_inventor/Fuerza", analogReading)){
+      Serial.println("PASSED");
+      Serial.println("PATH: " + fbdo.dataPath());
+      Serial.println("TYPE: " + fbdo.dataType());
+      //delay(10);
+      //Firebase.RTDB.setInt(&fbdo, "ti/mov", pinStateP);
+    }
+    else {
+      Serial.println("FAILED");
+      Serial.println("REASON: " + fbdo.errorReason());
+    }
+
+   // Write an Int number on the database path test/int
+    if (Firebase.RTDB.setInt(&fbdo, "app_inventor/Movimiento", pinStateCurrent)){
+      Serial.println("PASSED");
+      Serial.println("PATH: " + fbdo.dataPath());
+      Serial.println("TYPE: " + fbdo.dataType());
+      delay(1);{
+       Firebase.RTDB.setInt(&fbdo, "app_inventor/Movimiento", 0);
+      }
+    }
+    else {
+      Serial.println("FAILED");
+      Serial.println("REASON: " + fbdo.errorReason());
+    }
+  }
+}
+```
+
+_En la sección `void loop()`, por su parte, se ejecutan las instrucciones que se llevarán a cabo indefinidamente. En esta sección se leen los sensores y se envía la información a la aplicación y al cátodo común de 7 segmentos en caso de que el código pueda conectarse satisfactoriamente a ellos. Si no se puede enviar los datos, se imprime el error que lo ocasionó._
 
 # Lectura de sensores
 
