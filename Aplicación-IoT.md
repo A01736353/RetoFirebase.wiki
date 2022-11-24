@@ -67,21 +67,28 @@ _Aquí se declaran los datos de inicio de sesión de la base de datos._
 
 Para la lectura de datos, se utiliza un ESP32 en conjunto con los sensores correspondientes. Para la lectura de los sensores se hizo uso de la aplicación de [Arduino IDE](https://www.arduino.cc/en/software/), la cual nos permite conectar los sensores al ESP32 utilizado en las pruebas anteriores para el envío de datos. A continuación se listan los sensores utilizados para este proyecto:
 
+
 ## Sensor de Temperatura y Humedad
+
+<img src="https://user-images.githubusercontent.com/118225979/203666220-a647abc1-7c21-413f-904b-01140a9bb04e.png" width=40% height=40%>
 
 Este sensor permite medir los parámetros de temperatura y humedad presentes en el ambiente. Referente a la temperatura, es posible encontrar un valor de lectura en grados C° y F°.
 
-
 ## Sensor de Fuerza
+
+<img src="https://user-images.githubusercontent.com/118225979/203666342-f7736ca5-ce91-4386-9022-f85ee2627bc5.png" width=40% height=40%>
 
 El objetivo de este sensor es, como su nombre lo indica, sentir la fuerza aplicada a una membrana la cual cambia su resistencia interna y su presión. Puede medir así una fuerza proporcional a la presión aplicada sobre este, midiendo una presión de 100KΩ hasta 200Ω.
 
+## Sensor de Presencia
 
-## Sensor de Movimiento
+<img src="https://user-images.githubusercontent.com/118225979/203666428-688ad79a-af30-448e-84bc-7fffa0f140cc.png" width=40% height=40%>
 
-El sensor de movimiento, o pasivo infrarrojo, tiene como objetivo detectar el movimiento mediante una lectura de radiación infrarroja que emiten todos los cuerpos proporcionalmente a su temperatura. De esta forma, es posible medir el movimiento que ocurre frente al sensor si se utilizan dos medidores infrarrojos y cada uno arroja señales distintas.
+El sensor de presencia, o pasivo infrarrojo, tiene como objetivo detectar el movimiento mediante una lectura de radiación infrarroja que emiten todos los cuerpos proporcionalmente a su temperatura. De esta forma, es posible medir el movimiento que ocurre frente al sensor si se utilizan dos medidores infrarrojos y cada uno arroja señales distintas.
 
 ## Sensor de Luminosidad
+
+<img src="https://user-images.githubusercontent.com/118225979/203666477-63b1dd79-baa6-4e16-bbb5-c583f55c3040.png" width=40% height=40%>
 
 El sensor de luminosidad, o foto-resistor, se encarga de medir la cantidad de luz que recibe y transformar este valor en el de su resistencia eléctrica, lo que permite medir la iluminación que existe en un ambiente. En conjunto con el uso de resistencias, este sensor es de suma utilidad para modificar parámetros o simplemente medir la luminosidad en ambientes controlados o naturales.
 
