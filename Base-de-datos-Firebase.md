@@ -27,6 +27,9 @@ En este caso en específico, se optó por usar Firebase, la cual es un conjunto 
 
 - Se desactivó la opción de Google Analytics así como las funciones experimentales.
 
+<img src="https://user-images.githubusercontent.com/118225979/203666713-840e1645-968d-47bb-8bbc-ede8ce9be29b.png" width=70% height=70%>
+
+
 # Configuración de Firebase
 
 Una vez dentro de la consola de Firebase, se accede a la tuerca de configuración y se selecciona la pestaña de "Configuración del Proyecto". Aquí, es posible encontrar la configuración del SDK, la cual será utilizada en los códigos para ligarlos a la base de datos.
