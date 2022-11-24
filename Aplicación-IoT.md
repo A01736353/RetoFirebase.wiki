@@ -60,7 +60,38 @@ const char* ssid = "Tec";
 ```
 _Aquí se declaran los datos de inicio de sesión de la base de datos._
 
+```
+// Insert Firebase project API Key
+#define API_KEY "AIzaSyCkZtABLrWDkAvyqf8IRr5s3kIwp724vXo"//AIzaSyCush_8W74MW4SfN3NgmAFBr7GGDfwnjkA
 
+// Insert RTDB URLefine the RTDB URL */
+#define DATABASE_URL "https://corintios-5023e-default-rtdb.firebaseio.com"
+
+//Define Firebase Data object
+FirebaseData fbdo;
+
+FirebaseAuth auth;
+FirebaseConfig config;
+```
+_En esta sección del código se define la API del proyecto, la dirección de la base de datos y el código se autentifica el usuario._
+
+```
+unsigned long sendDataPrevMillis = 0;
+int intValue;
+float floatValue;
+const int PIN_TO_SENSOR = 19; // GIOP19 pin connected to OUTPUT pin of sensor
+int pinStateCurrent   = LOW;  // current state of pin
+int pinStatePrevious  = LOW;  // previous state of pin
+
+bool signupOK = false;
+int count = 0;
+DHT dht(DHTPIN, DHTTYPE);
+```
+_Aquí se declaran las variables utilizadas._
+
+_En la sección `void setup()` se configuran las instrucciones iniciales ejecutadas al iniciar el programa. En este caso esto es el encendido del WiFi, y la conexión y autenticación a la base de datos._
+
+_En la sección `void loop()` se ejecutan las instrucciones que se llevarán a cabo indefinidamente. En esta sección se leen los sensores y se envía la información a la aplicación y al cátodo común de 7 segmentos._
 
 # Lectura de sensores
 
