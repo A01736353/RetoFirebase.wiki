@@ -61,6 +61,7 @@ const char* ssid = "Tec";
 _Aquí se declaran los datos de inicio de sesión de la base de datos._
 
 
+
 # Lectura de sensores
 
 ## ¿Qué es?
@@ -112,13 +113,13 @@ En esta ocasión, utilizamos los códigos de Python para hacer lo siguiente:
 * Evaluar dicho dato y ver si, este, es mayor a 9
 * En caso de ser mayor, el código deberá ser capaz de modificar el campo "Usuario" a "Elemento mayor a 9"
 
-## Acceder a Fyrebase
+## Acceder a Firebase
 
 Antes de siquiera poder pensar en leer y enviar información, lo primero es crear un código que nos permita acceder a la base de datos; para esto, se utilizaron las siguientes piezas de código:
 
 `import pyrebase`
 
-_Donde se importó la librería "pyrebase", que nos brinda las funcionalidades necesarias para interactuar con la base de datos en Fyrebase_
+_Donde se importó la librería "pyrebase", que nos brinda las funcionalidades necesarias para interactuar con la base de datos en Firebase._
 
 ```
 config = {
@@ -132,7 +133,7 @@ config = {
 "measurementId": "G-SBB7DD27KG"
 }
 ```
-_Donde se agregan todos lo aspectos necesarios para que se acceda a NUESTRA base de datos en Fyrebase, como apiKey, databaseURL, etc._
+_Donde se agregan todos lo aspectos necesarios para que se acceda a NUESTRA base de datos en Firebase, como apiKey, databaseURL, etc._
 
 ```
 firebase = pyrebase.initialize_app(config)
@@ -140,7 +141,7 @@ firebase = pyrebase.initialize_app(config)
 db = firebase.database()
 ```
 
-_Donde se inicializa el acceso a nuestra base de datos_
+_Donde se inicializa el acceso a nuestra base de datos._
 
 ## Lectura de Datos
 
@@ -148,7 +149,7 @@ Ya habiendo accedido a la base de datos toca leer los datos que nos conciernen; 
 
 `all_users = db.child("app_inventor").get()`
 
-_Donde se crea una variable llamada "all_users" que almacena todos los campos almacenados en la sección "app_inventor" de nuestra base de datos_
+_Donde se crea una variable llamada "all_users" que almacena todos los campos almacenados en la sección "app_inventor" de nuestra base de datos._
 
 ```
 i = 0
@@ -159,7 +160,7 @@ for users in all_users.each():
     i = i + 1
 ```
 
-_Donde se crea un ciclo para leer cada dato guardado en "all_users" y lo almacena en "users"; cabe mencionar que, el contador, se hizo para poder asegurar que, el ultimo dato leído, sea el correspondiente al campo "Número" para, así, asegurar que se trabaja con lo que nos concierne_
+_Donde se crea un ciclo para leer cada dato guardado en "all_users" y lo almacena en "users"; cabe mencionar que, el contador, se hizo para poder asegurar que, el ultimo dato leído, sea el correspondiente al campo "Número" para, así, asegurar que se trabaja con lo que nos concierne._
 
 ```
 num = int(users.val())
@@ -167,7 +168,7 @@ print("Valor de Número: ")
 print(num)
 ```
 
-_Donde el valor guardado en "users", que es un string, se convierte en un int para que se pueda trabajar con él_
+_Donde el valor guardado en "users", que es un string, se convierte en un int para que se pueda trabajar con él._
 
 ## Envío de Datos
 
@@ -181,7 +182,7 @@ else:
     print("No Actualizado")
 ```
 
-_Donde se hace un condicional que checa si, "num" es mayor a 9; si sí, se accede al campo usuario y se modifica su contenido al texto "Elemento mayor a 9"; si no, no modifica nada en la base de datos_
+_Donde se hace un condicional que checa si, "num" es mayor a 9; si sí, se accede al campo usuario y se modifica su contenido al texto "Elemento mayor a 9"; si no, no modifica nada en la base de datos._
 
 ## Prueba de Ejecución
 
