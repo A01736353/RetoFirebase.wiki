@@ -29,7 +29,11 @@ En este caso en específico, se optó por usar Firebase, la cual es un conjunto 
 
 # Configuración de Firebase
 
-Una vez en la consola de Firebase, es posible encontrar la información necesaria para la configuración de nuestra base de datos en la sección de _____. De forma específica, la configuración del proyecto actual es: 
+Una vez dentro de la consola de Firebase, se accede a la tuerca de configuración y se selecciona la pestaña de "Configuración del Proyecto". Aquí, es posible encontrar la configuración del SDK, la cual será utilizada en los códigos para ligarlos a la base de datos.
+
+<img src="https://user-images.githubusercontent.com/118225979/203665901-58169b17-385c-4556-9f32-276772eae040.png" width=70% height=70%>
+
+La configuración SDK del proyecto actual es la siguiente:
 
 ```
 config = {`
@@ -43,8 +47,6 @@ config = {`
 "measurementId": "G-SBB7DD27KG"
 }
 ```
-
-_Esta se utilizará para enviar las instrucciones de los códigos a la base de datos de Firebase._
 
 Ahora, en la pestaña de Autenticación, y en Sign Method, se habilitan los proveedores de acceso mediante correo electrónico y de forma anónima.
 
