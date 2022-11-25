@@ -300,7 +300,6 @@ En esta ocasión, utilizamos los códigos de Python para hacer lo siguiente:
 Antes de siquiera poder pensar en leer y enviar información, lo primero es crear un código que nos permita acceder a la base de datos; para esto, se utilizaron las siguientes piezas de código:
 
 `import pyrebase`
-
 _Donde se importó la librería "pyrebase", que nos brinda las funcionalidades necesarias para interactuar con la base de datos en Firebase._
 
 ```
@@ -322,8 +321,35 @@ firebase = pyrebase.initialize_app(config)
 #accesing database in firebase
 db = firebase.database()
 ```
-
 _Donde se inicializa el acceso a nuestra base de datos._
+
+```
+#reading some atributes of the onKey elements
+all_users = db.child("app_inventor").get()
+i = 0
+for users in all_users.each():
+    if (i == 4):
+        break
+    print(users.val())
+    i = i + 1
+num = int(users.val())
+print("Valor de Número: ")
+print(num)
+```
+_Donde se lee el número otorgado por la Aplicación de AppInventor._
+
+
+```
+#undating "usuario" data
+if (num > 9):
+    db.child("app_inventor").update({"Usuario":"Elemento mayor a 9"})
+    print("Actualizado")
+else:
+    print("No Actualizado")
+```
+_Donde actualiza la información_
+
+
 
 ## Lectura de Datos
 
