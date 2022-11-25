@@ -108,12 +108,10 @@ void setup() {
     Serial.print("MAC >> ");
     Serial.println(WiFi.macAddress());
     Serial.printf("Connecting to WiFi: %s ", ssid);
-    //esp_wifi_sta_wpa2_ent_set_ca_cert((uint8_t *)incommon_ca, strlen(incommon_ca) + 1);
+    
     esp_wifi_sta_wpa2_ent_set_identity((uint8_t *)EAP_IDENTITY, strlen(EAP_IDENTITY));
     esp_wifi_sta_wpa2_ent_set_username((uint8_t *)EAP_IDENTITY, strlen(EAP_IDENTITY));
     esp_wifi_sta_wpa2_ent_set_password((uint8_t *)EAP_PASSWORD, strlen(EAP_PASSWORD));
-    //esp_wpa2_config_t configW = WPA2_CONFIG_INIT_DEFAULT();
-    //esp_wifi_sta_wpa2_ent_enable(&configW);
     esp_wifi_sta_wpa2_ent_enable();
     // WPA2 enterprise magic ends here
 
@@ -152,7 +150,7 @@ void setup() {
   Firebase.reconnectWiFi(true);
 }
 ```
-_En la sección `void setup()` se configuran las instrucciones iniciales ejecutadas al iniciar el programa. En este caso esto es el encendido del WiFi, y la conexión y autenticación a la base de datos._
+_En la sección `void setup()` se configuran las instrucciones iniciales ejecutadas al iniciar el programa. En este caso esto es el encendido del WiFi, la conexión de la dirección IP y MAC, la asignación de la llave API y la URL de la base de datos. Finalmente se inicia sesión a la base de datos con los datos colocados en secciones anteriores._
 
 
 ```
@@ -242,7 +240,7 @@ void loop() {
 _En la sección `void loop()`, por su parte, se ejecutan las instrucciones que se llevarán a cabo indefinidamente. En esta sección se leen los sensores y se envía la información a la aplicación y al cátodo común de 7 segmentos en caso de que el código pueda conectarse satisfactoriamente a ellos. Si no se puede enviar los datos, se imprime el error que lo ocasionó._
 
 Como notas finales del código:
-- Es importante que las variables utilizadas no tengan un acento, puesto que, en caso de tenerlo, puede interferir en el funcionamiento del código, llegando a impedir la impresión (en el cátodo de 7 segmentos) de la variable ingresada en la aplicación, por ejemplo.
+- Es importante que las variables utilizadas no tengan un acento, puesto que, en caso de tenerlo, puede interferir en el funcionamiento del código, llegando a impedir la impresión (en el cátodo de 7 segmentos) de la variable ingresada en la aplicación de AppInventor, por ejemplo.
 
 # Lectura de sensores
 
