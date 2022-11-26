@@ -118,17 +118,24 @@ int line[] = {1, 0, 0, 0, 0, 0, 0};   // nueve
 
 ### Void Setup
 
-En la sección `void setup()` se configuran las instrucciones iniciales ejecutadas al iniciar el programa. A continuación se explican los segmentos de este:
+En la sección `void setup()` se configuran las instrucciones iniciales ejecutadas al iniciar el programa, las cuales se ejecutan una sola vez. A continuación se explican los segmentos de este:
 
+```
+    Serial.begin(115200);
+    delay(1);
+    Serial.println(F("DHTxx test!"));
+    pinMode(PIN_TO_SENSOR, INPUT); // set ESP32 pin to input mode to read value from OUTPUT pin of sensor
+    dht.begin();
 
+    Serial.println();
+    Serial.print("Connecting to ");
+    Serial.println(ssid);
+```
 
 
 ```
-
 ```
-
-
-
+```
 
 
 
