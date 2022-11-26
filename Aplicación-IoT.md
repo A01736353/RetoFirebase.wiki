@@ -120,11 +120,16 @@ int line[] = {1, 0, 0, 0, 0, 0, 0};   // nueve
 
 En la sección `void setup()` se configuran las instrucciones iniciales ejecutadas al iniciar el programa, las cuales se ejecutan una sola vez. A continuación se explican los segmentos de este:
 
+_Se declara la velocidad de transmisión de datos en bits en el puerto serial, tras lo cual se imprime una línea de prueba y se configura el pin del ESP32 para que este lea el valor del sensor._
 ```
     Serial.begin(115200);
     delay(1);
     Serial.println(F("DHTxx test!"));
-    pinMode(PIN_TO_SENSOR, INPUT); // set ESP32 pin to input mode to read value from OUTPUT pin of sensor
+    pinMode(PIN_TO_SENSOR, INPUT);       // Configurar el pin del ESP32 para que este lea el valor del OUTPUT del sensor
+```
+
+_Se inicia el DHT11 y se imprime el valor SSID de la red._
+```
     dht.begin();
 
     Serial.println();
@@ -132,28 +137,82 @@ En la sección `void setup()` se configuran las instrucciones iniciales ejecutad
     Serial.println(ssid);
 ```
 
+_Se inicia sesión al protocolo WPA2 con los valores de la identidad del protocolo EAP_
 
 ```
+    // WPA2 enterprise magic starts here
+    WiFi.disconnect(true);
+    WiFi.mode(WIFI_STA);   //init wifi mode
+    Serial.print("MAC >> ");
+    Serial.println(WiFi.macAddress());
+    Serial.printf("Connecting to WiFi: %s ", ssid);
+    esp_wifi_sta_wpa2_ent_set_identity((uint8_t *)EAP_IDENTITY, strlen(EAP_IDENTITY));
+    esp_wifi_sta_wpa2_ent_set_username((uint8_t *)EAP_IDENTITY, strlen(EAP_IDENTITY));
+    esp_wifi_sta_wpa2_ent_set_password((uint8_t *)EAP_PASSWORD, strlen(EAP_PASSWORD));
+    esp_wifi_sta_wpa2_ent_enable();
 ```
+
+_Se conecta el sistema a la red WiFi configurada. Mientras la red no se pueda conectar, se mostrará una "pantalla" de carga._
+```
+    WiFi.begin(ssid);
+
+    while (WiFi.status() != WL_CONNECTED) {
+        delay(500);
+        Serial.print(".");
+    }
+
+    Serial.println("");
+    Serial.println("WiFi connected");
+    Serial.println("IP address: ");
+    Serial.println(WiFi.localIP());
 ```
 
+_Se asignan los valores de la llave API y la base de datos de Firebase, con los cuales se inicia sesión._
 
+```
+    // Asignar la API key
+    config.api_key = API_KEY;
 
-En este caso esto es el encendido del WiFi, la conexión de la dirección IP y MAC, la asignación de la llave API y la URL de la base de datos. Finalmente se inicia sesión a la base de datos con los datos colocados en secciones anteriores._
+    // Asignar la URL RTDB (Real Time Database)
+    config.database_url = DATABASE_URL;
 
+    //Iniciar sesión
+    if (Firebase.signUp(&config, &auth, "", "")){
+      Serial.println("ok");
+      signupOK = true;
+    }
+    else{
+      Serial.printf("%s\n", config.signer.signupError.message.c_str());
+    }
 
+    // Asignar la función de devolución para la tarea prolongada de generación de tokens
+    config.token_status_callback = tokenStatusCallback; //see addons/TokenHelper.h
 
+    //Ingresar a la base de datos
+    Firebase.begin(&config, &auth);
+    Firebase.reconnectWiFi(true);
 
-
+    //Impresión inicial de los números del 1 al 7 en el LED
+    for (int i = 0; i<7; i++) pinMode(LEDs[i], OUTPUT);
+```
 
 ### Void Loop
+
+La sección de `void loop()`, por su parte, es la encargada de señalar las instrucciones que se repetirán indefinidamente. A continuación se explica esta:
+
 ```
-void loop()
+
 ```
-_En la sección `void loop()`, por su parte, se ejecutan las instrucciones que se llevarán a cabo indefinidamente. En esta sección se leen los sensores y se envía la información a la aplicación y al cátodo común de 7 segmentos en caso de que el código pueda conectarse satisfactoriamente a ellos. Si no se puede enviar los datos, se imprime el error que lo ocasionó._
+
+
+
+ se ejecutan las instrucciones que se llevarán a cabo indefinidamente. En esta sección se leen los sensores y se envía la información a la aplicación y al cátodo común de 7 segmentos en caso de que el código pueda conectarse satisfactoriamente a ellos. Si no se puede enviar los datos, se imprime el error que lo ocasionó._
+
+### Notas importantes
 
 Como notas finales del código:
 - Es importante que las variables utilizadas no tengan un acento, puesto que, en caso de tenerlo, puede interferir en el funcionamiento del código, llegando a impedir la impresión (en el cátodo de 7 segmentos) de la variable ingresada en la aplicación de AppInventor, por ejemplo.
+- Es necesario tomar en cuenta las especificaciones de la red WiFi a la que nos deseemos conectar al momento de establecer los datos de inicio de sesión.
 
 # Lectura de sensores
 
