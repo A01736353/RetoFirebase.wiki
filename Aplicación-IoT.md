@@ -32,211 +32,117 @@ Siguiente a esto, instalamos las librerías correspondientes al ESP32. Para la s
 
 ## Código utilizado
 
-Una vez instaladas las librerías, se necesitó de un código para transmitir los datos por medio del IoT a la base de datos de Firebase. El código completo puede ser consultado haciendo clic aquí.
+Una vez instaladas las librerías, se necesitó de un código para transmitir los datos por medio del IoT a la base de datos de Firebase. El código completo puede ser consultado haciendo clic [aquí](https://github.com/A01736353/RetoFirebase/blob/main/Sensores_Firebase.ino).
 
 A continuación se explica el funcionamiento de este:
 
+_Con el comando include se definen las librerías necesarias para el funcionamiento del sistema. Se tienen librerías que ayudan a utilizar WiFi con autenticación WPA2, Firebase, sets y gets, y el sensor DHT11:_
 ```
-#include <esp_wpa2.h>
 #include <WiFi.h>
+#include <esp_wpa2.h>
 #include <Firebase_ESP_Client.h>
 #include <addons/TokenHelper.h>
 #include "Arduino.h"
 #include "addons/RTDBHelper.h"
-
 #include "DHT.h"
+```
+
+_Con el comando define se define el pin del sensor de temperatura y humedad y se especifica el tipo, DHT11. Se definen también los pines del sensor de fuerza y de luz:_
+```
 #define DHTPIN 4
 #define DHTTYPE DHT11   // DHT 11
 #define LIGHT_SENSOR_PIN 36 // ESP32 pin GIOP36 (ADC0)
-#define FORCE_SENSOR_PIN 36 // ESP32 pin GIOP36 (ADC0): the FSR and 10K pulldown are connected to A0
+#define FORCE_SENSOR_PIN 39 // ESP32 pin GIOP39 (ADC0)
 ```
 
-_Con el comando `include` es posible declarar las bibliotecas y archivos utilizados ._
-
+_Se define la red WiFi que se utilizará para acceder, así como los datos de inicio de sesión tanto en la red WiFi como en FireBase respectivamente:_
 ```
 const char* ssid = "Tec";
 #define EAP_IDENTITY "a01234567@tec.mx"
 #define EAP_PASSWORD "contraseña"
+#define USER_EMAIL "a01234567@tec.mx"
+#define USER_PASSWORD "contraseña"
 ```
-_Aquí se declaran los datos de inicio de sesión de la base de datos._
 
+_En esta sección del código se define la API del proyecto, la dirección de la base de datos y se autentifica el usuario en Firebase:_
 ```
-// Insert Firebase project API Key
+// Llave API del Firebase
 #define API_KEY "AIzaSyCkZtABLrWDkAvyqf8IRr5s3kIwp724vXo"//AIzaSyCush_8W74MW4SfN3NgmAFBr7GGDfwnjkA
 
-// Insert RTDB URLefine the RTDB URL */
+// RTDB URLefine the RTDB URL 
 #define DATABASE_URL "https://corintios-5023e-default-rtdb.firebaseio.com"
 
-//Define Firebase Data object
+// Definimos un objeto de datos Firebase
 FirebaseData fbdo;
 
+// Declaramos el autor para subir elementos en la base de datos
 FirebaseAuth auth;
+
+// Declaramos las configuraciones para subir elementos a la base de datos
 FirebaseConfig config;
 ```
-_En esta sección del código se define la API del proyecto, la dirección de la base de datos y el código se autentifica el usuario._
+
+_A continuación se declaran las variables utilizadas para almacenar los datos particulares, como el control de acceso y tiempos de espera. También se almacenan las variables de los sensores o salidas digitales del ESP32:_
 
 ```
 unsigned long sendDataPrevMillis = 0;
 int intValue;
 float floatValue;
-const int PIN_TO_SENSOR = 19; // GIOP19 pin connected to OUTPUT pin of sensor
-int pinStateCurrent   = LOW;  // current state of pin
-int pinStatePrevious  = LOW;  // previous state of pin
+String stringValue;
+const int PIN_TO_SENSOR = 19; // Pin GIOP19 conectado a la salida del pin del sensor
+int pinStateCurrent   = LOW;  // Estado actual del pin
+int pinStatePrevious  = LOW;  // Estado previo del pin
 
 bool signupOK = false;
 int count = 0;
 DHT dht(DHTPIN, DHTTYPE);
 ```
-_Aquí se declaran las variables utilizadas._
 
+_Se declaran los arreglos de los LEDs que permiten formar los dígitos en el cátodo._
 ```
-void setup() {
-    Serial.begin(115200);
-    delay(1);
-    Serial.println(F("DHTxx test!"));
-    pinMode(PIN_TO_SENSOR, INPUT); // set ESP32 pin to input mode to read value from OUTPUT pin of sensor
-    dht.begin();
+int LEDs[] = {22,23,1,3,19,18,5};    // for ESP32 microcontroller
 
-    Serial.println();
-    Serial.print("Connecting to ");
-    Serial.println(ssid);
-
-    // WPA2 enterprise magic starts here
-    WiFi.disconnect(true);
-    WiFi.mode(WIFI_STA);   //init wifi mode
-    //esp_wifi_set_mac(ESP_IF_WIFI_STA, &masterCustomMac[0]);
-    Serial.print("MAC >> ");
-    Serial.println(WiFi.macAddress());
-    Serial.printf("Connecting to WiFi: %s ", ssid);
-    
-    esp_wifi_sta_wpa2_ent_set_identity((uint8_t *)EAP_IDENTITY, strlen(EAP_IDENTITY));
-    esp_wifi_sta_wpa2_ent_set_username((uint8_t *)EAP_IDENTITY, strlen(EAP_IDENTITY));
-    esp_wifi_sta_wpa2_ent_set_password((uint8_t *)EAP_PASSWORD, strlen(EAP_PASSWORD));
-    esp_wifi_sta_wpa2_ent_enable();
-    // WPA2 enterprise magic ends here
-
-
-    WiFi.begin(ssid);
-
-    while (WiFi.status() != WL_CONNECTED) {
-        delay(500);
-        Serial.print(".");
-    }
-
-    Serial.println("");
-    Serial.println("WiFi connected");
-    Serial.println("IP address: ");
-    Serial.println(WiFi.localIP());
-
-///* Assign the api key (required) */
-  config.api_key = API_KEY;
-
-  /* Assign the RTDB URL (required) */
-  config.database_url = DATABASE_URL;
-
-  /* Sign up */
-  if (Firebase.signUp(&config, &auth, "", "")){
-    Serial.println("ok");
-    signupOK = true;
-  }
-  else{
-    Serial.printf("%s\n", config.signer.signupError.message.c_str());
-  }
-
-  /* Assign the callback function for the long running token generation task */
-  config.token_status_callback = tokenStatusCallback; //see addons/TokenHelper.h
-
-  Firebase.begin(&config, &auth);
-  Firebase.reconnectWiFi(true);
-}
+int zero[] = {0, 1, 1, 1, 1, 1, 1};   // cero
+int one[] = {0, 0, 0, 0, 1, 1, 0};   // uno
+int two[] = {1, 0, 1, 1, 0, 1, 1};   // dos
+int three[] = {1, 0, 0, 1, 1, 1, 1};   // tres
+int four[] = {1, 1, 0, 0, 1, 1, 0};   // cuatro 
+int five[] = {1, 1, 0, 1, 1, 0, 1};   // cinco
+int six[] = {1, 1, 1, 1, 1, 0, 1};   // seis
+int seven[] = {1, 0, 0, 0, 1, 1, 1};   // siete
+int eight[] = {1, 1, 1, 1, 1, 1, 1}; // ocho
+int nine[] = {1, 1, 0, 1, 1, 1, 1};   // nueve
+int line[] = {1, 0, 0, 0, 0, 0, 0};   // nueve
 ```
-_En la sección `void setup()` se configuran las instrucciones iniciales ejecutadas al iniciar el programa. En este caso esto es el encendido del WiFi, la conexión de la dirección IP y MAC, la asignación de la llave API y la URL de la base de datos. Finalmente se inicia sesión a la base de datos con los datos colocados en secciones anteriores._
+
+
+### Void Setup
+
+En la sección `void setup()` se configuran las instrucciones iniciales ejecutadas al iniciar el programa. A continuación se explican los segmentos de este:
+
+
 
 
 ```
-void loop() {
 
-    pinStatePrevious = pinStateCurrent; // store old state
-    pinStateCurrent = digitalRead(PIN_TO_SENSOR);   // read new state
-  
-    int analogValue = analogRead(LIGHT_SENSOR_PIN);
-    int analogReading = analogRead(FORCE_SENSOR_PIN);
-   
-    float h = dht.readHumidity();
-    // Read temperature as Celsius (the default)
-    float t = dht.readTemperature();
-    // Read temperature as Fahrenheit (isFahrenheit = true)
-    float f = dht.readTemperature(true);
-  
-    // Compute heat index in Fahrenheit (the default)
-    float hif = dht.computeHeatIndex(f, h);
-    // Compute heat index in Celsius (isFahreheit = false)
-    float hic = dht.computeHeatIndex(t, h, false);
-  
-    if (Firebase.ready() && signupOK && (millis() - sendDataPrevMillis > 15000 || sendDataPrevMillis == 0)) {
-    sendDataPrevMillis = millis();
-    // Write an Int number on the database path test/int
-    if (Firebase.RTDB.setInt(&fbdo, "app_inventor/Luz", analogValue)){
-      Serial.println("PASSED");
-      Serial.println("PATH: " + fbdo.dataPath());
-      Serial.println("TYPE: " + fbdo.dataType());
-
-    }
-    else {
-      Serial.println("FAILED");
-      Serial.println("REASON: " + fbdo.errorReason());
-    }
-    //count++;
-    if (Firebase.RTDB.setFloat(&fbdo, "app_inventor/Humedad", h)){
-      Serial.println("PASSED");
-      Serial.println("PATH: " + fbdo.dataPath());
-      Serial.println("TYPE: " + fbdo.dataType());
-    }
-    else {
-      Serial.println("FAILED");
-      Serial.println("REASON: " + fbdo.errorReason());
-    }
-    // Write an Float number on the database path test/float
-    if (Firebase.RTDB.setFloat(&fbdo, "app_inventor/Temperatura",hic )){
-      Serial.println("PASSED");
-      Serial.println("PATH: " + fbdo.dataPath());
-      Serial.println("TYPE: " + fbdo.dataType());
-    }
-    else {
-      Serial.println("FAILED");
-      Serial.println("REASON: " + fbdo.errorReason());
-    }
-
-   // Write an Int number on the database path test/int
-    if (Firebase.RTDB.setInt(&fbdo, "app_inventor/Fuerza", analogReading)){
-      Serial.println("PASSED");
-      Serial.println("PATH: " + fbdo.dataPath());
-      Serial.println("TYPE: " + fbdo.dataType());
-      //delay(10);
-      //Firebase.RTDB.setInt(&fbdo, "ti/mov", pinStateP);
-    }
-    else {
-      Serial.println("FAILED");
-      Serial.println("REASON: " + fbdo.errorReason());
-    }
-
-   // Write an Int number on the database path test/int
-    if (Firebase.RTDB.setInt(&fbdo, "app_inventor/Movimiento", pinStateCurrent)){
-      Serial.println("PASSED");
-      Serial.println("PATH: " + fbdo.dataPath());
-      Serial.println("TYPE: " + fbdo.dataType());
-      delay(1);{
-       Firebase.RTDB.setInt(&fbdo, "app_inventor/Movimiento", 0);
-      }
-    }
-    else {
-      Serial.println("FAILED");
-      Serial.println("REASON: " + fbdo.errorReason());
-    }
-  }
-}
 ```
 
+
+
+
+
+
+En este caso esto es el encendido del WiFi, la conexión de la dirección IP y MAC, la asignación de la llave API y la URL de la base de datos. Finalmente se inicia sesión a la base de datos con los datos colocados en secciones anteriores._
+
+
+
+
+
+
+### Void Loop
+```
+void loop()
+```
 _En la sección `void loop()`, por su parte, se ejecutan las instrucciones que se llevarán a cabo indefinidamente. En esta sección se leen los sensores y se envía la información a la aplicación y al cátodo común de 7 segmentos en caso de que el código pueda conectarse satisfactoriamente a ellos. Si no se puede enviar los datos, se imprime el error que lo ocasionó._
 
 Como notas finales del código:
