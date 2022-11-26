@@ -295,7 +295,7 @@ En esta ocasión, utilizamos los códigos de Python para hacer lo siguiente:
 
 ## Acceder a Firebase
 
-Antes de siquiera poder pensar en leer y enviar información, lo primero es crear un código que nos permita acceder a la base de datos; para esto, se utilizaron las siguientes piezas de código:
+Antes de siquiera poder pensar en leer y enviar información, lo primero es crear un código que nos permita acceder a la base de datos. El código completo puede ser encontrado [**aquí**](https://github.com/A01736353/RetoFirebase/blob/main/leer_escribir.py). A continuación se explica el uso de las piezas de código:
 
 `import pyrebase`
 _Donde se importó la librería "pyrebase", que nos brinda las funcionalidades necesarias para interactuar con la base de datos en Firebase._
@@ -345,11 +345,11 @@ if (num > 9):
 else:
     print("No Actualizado")
 ```
-_Donde actualiza la información_
+_Donde actualiza la información en caso de que el elemento sea mayor a 9_
 
 
 
-## Lectura de Datos
+### Lectura de Datos
 
 Ya habiendo accedido a la base de datos toca leer los datos que nos conciernen; para esto, se utilizaron las siguientes piezas de código:
 
@@ -376,7 +376,7 @@ print(num)
 
 _Donde el valor guardado en "users", que es un string, se convierte en un int para que se pueda trabajar con él._
 
-## Envío de Datos
+### Envío de Datos
 
 Ya teniendo almacenado el valor que nos importa, solo falta analizarlo y, si es el caso, modificar la base de datos; para esto, se utilizaron la siguiente pieza de código:
 
