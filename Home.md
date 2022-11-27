@@ -20,7 +20,7 @@ A continuación se enlistan los contenidos de la wiki. Puedes hacer clic para ac
 
 ## Descripción del proyecto
 
-En este repositorio se presentan los procedimientos y documentación relativa al proyecto final del bloque de **Implementación del Internet de las Cosas (Gpo. 501)** con el profesor Emmanuel Torres Ríos. La entrega de este proyecto se dió el **14 de noviembre de 2022**.
+En este repositorio se presentan los procedimientos y documentación relativa al proyecto final del bloque de **Implementación del Internet de las Cosas (Gpo. 501)** con el profesor Emmanuel Torres Ríos. La entrega de este proyecto se dió el **28 de noviembre de 2022**.
 
 El objetivo de este reto es utilizar los conocimientos y habilidades necesarios para transmitir datos mediante el uso de sensores y actuadores en una aplicación domótica. Este sistema deberá estar basado en microcontroladores conectados a Internet, por lo que se tendrá que utilizar el concepto de Internet of Things.
 
