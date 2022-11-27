@@ -200,13 +200,122 @@ _Se asignan los valores de la llave API y la base de datos de Firebase, con los 
 
 La sección de `void loop()`, por su parte, es la encargada de señalar las instrucciones que se repetirán indefinidamente. A continuación se explica esta:
 
+_Se declaran los estados actual y nuevo del PIN_
+```
+  pinStatePrevious = pinStateCurrent;             // Leer el estado anterior
+  pinStateCurrent = digitalRead(PIN_TO_SENSOR);   // Leer el estado actual
 ```
 
+_Se declaran las variables de lectura de los sensores._
+```
+  int analogValue = analogRead(LIGHT_SENSOR_PIN);
+  int analogReading = analogRead(FORCE_SENSOR_PIN);
+
+  // Leer la humedad y la temperatura en Celsius (default) y en Fahrenheit
+  float h = dht.readHumidity();
+  float t = dht.readTemperature();
+  float f = dht.readTemperature(true);
 ```
 
+_Cálculo del índice de calor en grados Fahrenheit (default) y Celsius._
+```
+  float hif = dht.computeHeatIndex(f, h);
+  float hic = dht.computeHeatIndex(t, h, false);
+```
 
+_En el resto del código se escriben los ciclos necesarios para que se envíen los datos de los sensores a la base de datos. De la misma forma, se crean los ciclos necesarios para que se imprima el o los errores específicos si alguno de los envíos falla._
 
- se ejecutan las instrucciones que se llevarán a cabo indefinidamente. En esta sección se leen los sensores y se envía la información a la aplicación y al cátodo común de 7 segmentos en caso de que el código pueda conectarse satisfactoriamente a ellos. Si no se puede enviar los datos, se imprime el error que lo ocasionó._
+```
+  if (Firebase.ready() && signupOK && (millis() - sendDataPrevMillis > 1 || sendDataPrevMillis == 0)) {
+    sendDataPrevMillis = millis();
+  // Write an Int number on the database path test/int
+  if (Firebase.RTDB.setInt(&fbdo, "app_inventor/Luz", analogValue)){
+    Serial.println("PASSED");
+    Serial.println("PATH: " + fbdo.dataPath());
+    Serial.println("TYPE: " + fbdo.dataType());
+  }
+  else {
+    Serial.println("FAILED");
+    Serial.println("REASON: " + fbdo.errorReason());
+  }
+  //count++;
+  if (Firebase.RTDB.setFloat(&fbdo, "app_inventor/Humedad", h)){
+    Serial.println("PASSED");     
+    Serial.println("PATH: " + fbdo.dataPath());
+    Serial.println("TYPE: " + fbdo.dataType());
+  }
+  else {
+    Serial.println("FAILED");
+    Serial.println("REASON: " + fbdo.errorReason());
+  }
+  // Write an Float number on the database path test/float
+  if (Firebase.RTDB.setFloat(&fbdo, "app_inventor/Temperatura",hic )){
+    Serial.println("PASSED");
+    Serial.println("PATH: " + fbdo.dataPath());
+    Serial.println("TYPE: " + fbdo.dataType());
+  }
+  else {
+    Serial.println("FAILED");
+    Serial.println("REASON: " + fbdo.errorReason());
+  }
+  // Write an Int number on the database path test/int
+  if (Firebase.RTDB.setInt(&fbdo, "app_inventor/Fuerza", analogReading)){
+    Serial.println("PASSED");
+    Serial.println("PATH: " + fbdo.dataPath());
+    Serial.println("TYPE: " + fbdo.dataType());
+    //delay(10);
+    //Firebase.RTDB.setInt(&fbdo, "ti/mov", pinStateP);
+   }
+  else {
+    Serial.println("FAILED");
+    Serial.println("REASON: " + fbdo.errorReason());
+  }
+  // Write an Int number on the database path test/int
+  if (Firebase.RTDB.setInt(&fbdo, "app_inventor/Movimiento", pinStateCurrent)){
+    Serial.println("PASSED");
+    Serial.println("PATH: " + fbdo.dataPath());
+    Serial.println("TYPE: " + fbdo.dataType());
+    delay(5000);{
+     Firebase.RTDB.setInt(&fbdo, "app_inventor/Movimiento", 0);
+    }
+  }
+  else {
+    Serial.println("FAILED");
+    Serial.println("REASON: " + fbdo.errorReason());
+  }
+```
+
+_En el caso de la última variable, el número, esta se obtiene de la aplicación de AppInventor por medio de la base de datos, y se imprime en el cátodo común de 7 segmentos de acuerdo con las combinaciones de segmentos equivalentes a los números. Si el número es mayor a 9, se imprime un guión (-)._
+
+```
+  if (Firebase.RTDB.getString(&fbdo, "app_inventor/Numero")){
+    if (fbdo.dataType() == "string"){
+      stringValue = fbdo.stringData(); 
+        int n = stringValue.toInt();
+          if (n == 0){
+            for (int i = 0; i<7; i++) digitalWrite(LEDs[i], zero[i]);}   
+          if (n == 1){
+            for (int i = 0; i<7; i++) digitalWrite(LEDs[i], one[i]);}  
+          if (n == 2){
+            for (int i = 0; i<7; i++) digitalWrite(LEDs[i], two[i]);} 
+          if (n == 3){
+            for (int i = 0; i<7; i++) digitalWrite(LEDs[i], three[i]);}
+          if (n == 4){
+            for (int i = 0; i<7; i++) digitalWrite(LEDs[i], four[i]);}
+          if (n == 5){
+            for (int i = 0; i<7; i++) digitalWrite(LEDs[i], five[i]);}
+          if (n == 6){
+            for (int i = 0; i<7; i++) digitalWrite(LEDs[i], six[i]);}
+          if (n == 7){
+            for (int i = 0; i<7; i++) digitalWrite(LEDs[i], seven[i]);}
+          if (n == 8){
+            for (int i = 0; i<7; i++) digitalWrite(LEDs[i], eight[i]);}  
+          if (n == 9){
+            for (int i = 0; i<7; i++) digitalWrite(LEDs[i], nine[i]);}
+          if (n > 9){
+            for (int i = 0; i<7; i++) digitalWrite(LEDs[i], line[i]);}
+```
+
 
 ### Notas importantes
 
@@ -225,7 +334,7 @@ Para la lectura de datos, se utiliza un ESP32 en conjunto con los sensores corre
 
 <img src="https://user-images.githubusercontent.com/118225979/203666220-a647abc1-7c21-413f-904b-01140a9bb04e.png" width=40% height=40%>
 
-Este sensor permite medir los parámetros de temperatura y humedad presentes en el ambiente. Referente a la temperatura, es posible encontrar un valor de lectura en grados C° y F°.
+Este sensor permite medir los parámetros de temperatura y humedad presentes en el ambiente. Referente a la temperatura, es posible encontrar un valor de lectura en grados C° y F°. En base a estos valores, es posible realizar distintos cálculos como el índice de calor.
 
 ## Sensor de Fuerza
 
