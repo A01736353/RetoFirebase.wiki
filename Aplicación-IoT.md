@@ -22,14 +22,14 @@ Como primer entorno de desarrollo integrado se encuentra Arduino, con el que se 
 
 ## Instalación del IDE de Arduino
 
-<img src="https://user-images.githubusercontent.com/118225979/204364511-9b5067e9-5509-488a-8d94-69046be91789.png" width=40% height=40%>
+<img src="https://user-images.githubusercontent.com/118225979/204364511-9b5067e9-5509-488a-8d94-69046be91789.png" width=70% height=70%>
 
 Para subir una aplicación (o código de transferencia de datos en nuestro caso) se requería primero de instalar Arduino IDE. 
 Para ello, nos dirigimos a la página oficial de [**Arduino**](https://www.arduino.cc/en/software) en su apartado de software, y descargamos el instalador correspondiente a nuestro sistema operativo, en este caso Windows 10. En este apartado, se pregunta además si deseamos donar para la contribución de Arduino.
 
 Se descomprime el archivo .zip y se ejecuta el archivo .exe sin modificar los parámetros de instalación predeterminados. Se da clic en el botón de "Siguiente" en cada paso, hasta llegar la finalización de la instalación. Una vez terminada esta, se ejecuta el programa de Arduino IDE.
 
-<img src="https://user-images.githubusercontent.com/118225979/204364934-1826ccb9-b286-4ca3-a1a1-3e941b142f4e.png" width=40% height=40%>
+<img src="https://user-images.githubusercontent.com/118225979/204364934-1826ccb9-b286-4ca3-a1a1-3e941b142f4e.png" width=70% height=70%>
 
 
 ## Configuración del Arduino
