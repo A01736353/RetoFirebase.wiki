@@ -356,9 +356,45 @@ El sensor de luminosidad, o foto-resistor, se encarga de medir la cantidad de lu
 
 ## Conexión realizada
 
-Para comprobar el funcionamiento de los sensores, fue importante llevar a cabo una conexión con la cual el ESP32 pudiera comunicarse con cada uno de los sensores. La conexión que se utilizó se presenta a continuación:
+Para comprobar el funcionamiento de los sensores, fue importante llevar a cabo una conexión con la cual el ESP32 pudiera comunicarse con cada uno de los sensores.
+
+Las conexiones utilizadas se presentan a continuación:
 
 <img src="https://media.istockphoto.com/id/1147544807/vector/thumbnail-image-vector-graphic.jpg?s=612x612&w=0&k=20&c=rnCKVbdxqkjlcs3xH87-9gocETqpspHFXu5dIGB4wuM=" width=40% height=40%>
+
+### Conexiones individuales
+
+Antes de ensamblar una versión que incluyese todos los componentes, fue necesario experimentar con códigos y conexiones individuales para asegurarse de que estos funcionasen de forma correcta. A continuación se señalan estas conexiones realizadas:
+
+- DHT11
+<img src="https://user-images.githubusercontent.com/118225979/204175565-2fd21140-fd1a-4a16-859c-3e55926fe501.png" width=40% height=40%>
+
+- Sensor de Fotoresistencia
+<img src="https://user-images.githubusercontent.com/118225979/204175574-3f83a07f-8835-4f0e-b013-1959b8888e30.png" width=40% height=40%>
+
+- Sensor de Movimiento
+<img src="https://user-images.githubusercontent.com/118225979/204175621-eeb85e74-2ee0-4bee-9a3f-8538cd6ac8f1.png" width=40% height=40%>
+
+- Sensor de Fuerza
+<img src="https://user-images.githubusercontent.com/118225979/204175720-6ecb2235-0241-4c0d-be80-284092a3ee7d.png" width=40% height=40%>
+
+- Display de 7 segmentos
+<img src="https://user-images.githubusercontent.com/118225979/204175744-a81ffacb-40ac-486a-b367-476ae0104740.png" width=40% height=40%>
+
+### Conexión final
+
+Una vez realizadas estas conexiones individuales, fue posible generar una versión final la cual tuviera todos estos mecanismos integrados. Este es el resultado:
+
+![Bosquejo - Display y sensores (aproximación - prototipo)](https://user-images.githubusercontent.com/118225979/204176035-a27b4ca9-76b1-4623-912f-60e0386ca4b7.png)
+
+### Notas finales
+
+Como aclaraciones finales de las conexiones:
+
+- Se ajusto el tiempo de disparo y la distancia del sensor PIR (Motion sensor) en 3 segundos y 3 metros.
+- El sensor de temperatura y humedad cuenta con 3 pinouts en lugar de 4, se siguió la imagen de a continuación para cambiar las conexiones del circuito.
+- Los sensores de fuerza y fotoresistencia fueron conectados a convertidores analogicos  individuales arrojando lecturas diferentes y no compartidas (errores de los primeros diseños de las conexiones)
+- Los cambios en los pinouts también se aplicaron en los respectivos códigos
 
 
 Tal y como se puede apreciar, en este sistema se logran colocar todos los sensores necesarios. De la misma forma, utilizamos cables macho-hembra, macho-macho y hembra-hembra para llevar a cabo las conexiones. La colocación de los sensores es igualmente importante, pues en conjunto con el código, de esta depende el resultado.
