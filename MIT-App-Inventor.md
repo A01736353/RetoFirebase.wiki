@@ -35,7 +35,9 @@ En el apartado visual de esta pantalla, al no buscar que haya interacción con e
 <img src="https://user-images.githubusercontent.com/93628856/203441929-ee510fb7-0c7e-43ed-8289-f21e2a81105e.png" width=55% height=55%>
 
 ## Blocks
-En el apartado del código de esta pantalla, se encuentran únicamente dos Blocks o bloques para determinar el comportamiento. En el primero se indicó que, cuando se inicie la aplicación en la pantalla de presentación el Clock o reloj debe activarse; en el segundo se definió que, cuando el reloj Clock termine su tiempo, se deberá pasar a la pantalla de funcionalidad Screen 1.
+En el apartado del código de esta pantalla, se encuentran únicamente dos Blocks o bloques para determinar el comportamiento. 
+
+En el primero se indicó que, cuando se inicie la aplicación en la pantalla de presentación el Clock o reloj debe activarse; en el segundo se definió que, cuando el reloj Clock termine su tiempo, se deberá pasar a la pantalla de funcionalidad Screen 1.
 
 <img src="https://user-images.githubusercontent.com/93628856/203442079-9fbe8716-9f23-4103-bd9d-f68980004f4c.png" width=55% height=55%>
 
