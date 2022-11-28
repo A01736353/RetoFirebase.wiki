@@ -30,7 +30,7 @@ Una vez dentro de la aplicación de Arduino IDE, nos dirigimos a la pestaña de 
 
 Siguiente a esto, instalamos las librerías correspondientes al ESP32. Para la situación actual, instaló la librería _, por _.
 
-## Código utilizado
+## Código Utilizado
 
 Una vez instaladas las librerías, se necesitó de un código para transmitir los datos por medio del IoT a la base de datos de Firebase. El código completo puede ser consultado haciendo clic [aquí](https://github.com/A01736353/RetoFirebase/blob/main/Sensores_Firebase.ino).
 
