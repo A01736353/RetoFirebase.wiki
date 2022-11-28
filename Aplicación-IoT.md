@@ -129,7 +129,13 @@ int eight[] = {1, 1, 1, 1, 1, 1, 1};  // ocho
 int nine[] = {1, 1, 0, 1, 1, 1, 1};   // nueve
 int line[] = {1, 0, 0, 0, 0, 0, 0};   // nueve
 ```
+Si se tiene el siguiente diagrama para el cátodo:
 
+<img src="https://user-images.githubusercontent.com/118225979/204385287-75694554-a0c5-42cc-b27d-2f4867f4e500.jpg" width=40% height=40%>
+
+El orden en que se brindan las instrucciones es:
+
+g, f, e, d, a, b, c
 
 ### Void Setup
 
