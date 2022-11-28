@@ -8,27 +8,42 @@
 
 # ESP32
 
+<img src="https://uelectronics.com/wp-content/uploads/AR1191-ESP32-38-Pin.jpg" width=40% height=40%>
+
 ## ¿Qué es?
 
 Un ESP32 es un conjunto de chips de baja gama que pueden ser utilizados como sistemas individuales o como componentes en la realización de proyectos sencillos. Puede ser considerado como un System on a Chip debido a que posee todos los elementos necesarios para acercarse al concepto de un computador. Al tener la capacidad de utilizar WiFi y Bluetooth, es en nuestro caso personal una muy buena opción para el desarrollo del proyecto final para la transmisión de datos. De la misma manera, es un sucesor del modelo ESP8266, placa ampliamente utilizada, lo que supone que mantendrá una buena compatibilidad con los sistemas utilizados para la realización del proyecto, como Arduino.
 
 # Arduino
 
+
+
 Como primer entorno de desarrollo integrado se encuentra Arduino, con el que se buscaba transmitir un _ a la base de datos de Firebase. Para ello, se hizo uso de un ESP32, desarrollado por Unit Electronics, que sería conectado a un puerto USB de la computadora. A continuación se elistan los pasos realizados para llevar a cabo este proceso.
 
 ## Instalación del IDE de Arduino
 
-Para subir una aplicación (o código de transferencia de datos en nuestro caso) se requería primero de instalar Arduino IDE. 
-Para ello, nos dirigimos a la página oficial de [**Arduino**](https://www.arduino.cc/en/software) en su apartado de software, y descargamos el instalador correspondiente a 
-nuestro sistema operativo, en este caso Windows 10. En este apartado, se pregunta además si deseamos donar para la contribución de Arduino.
+<img src="https://user-images.githubusercontent.com/118225979/204364511-9b5067e9-5509-488a-8d94-69046be91789.png" width=40% height=40%>
 
-Se ejecuta el archivo .exe, sin modificar los parámetros de instalación predeterminados. Se da clic en el botón de "Siguiente" en cada paso, hasta llegar la finalización de la instalación. Una vez terminada esta, se ejecuta el programa de Arduino IDE.
+Para subir una aplicación (o código de transferencia de datos en nuestro caso) se requería primero de instalar Arduino IDE. 
+Para ello, nos dirigimos a la página oficial de [**Arduino**](https://www.arduino.cc/en/software) en su apartado de software, y descargamos el instalador correspondiente a nuestro sistema operativo, en este caso Windows 10. En este apartado, se pregunta además si deseamos donar para la contribución de Arduino.
+
+Se descomprime el archivo .zip y se ejecuta el archivo .exe sin modificar los parámetros de instalación predeterminados. Se da clic en el botón de "Siguiente" en cada paso, hasta llegar la finalización de la instalación. Una vez terminada esta, se ejecuta el programa de Arduino IDE.
+
+<img src="https://user-images.githubusercontent.com/118225979/204364934-1826ccb9-b286-4ca3-a1a1-3e941b142f4e.png" width=40% height=40%>
+
 
 ## Configuración del Arduino
 
-Una vez dentro de la aplicación de Arduino IDE, nos dirigimos a la pestaña de Preferencias. En la casilla "Gestor de URLs Adicionales de Tarjetas", es necesario colocar la dirección URL de la tarjeta ESP32, en nuestro caso la desarrollada por Electronic Units. Por ello, colocamos la siguiente dirección: https://dl.espressif.com/dl/package_esp32_index.json. 
+Una vez dentro de la aplicación de Arduino IDE, nos dirigimos a la pestaña de Preferencias. En la casilla "Gestor de URLs Adicionales de Tarjetas", es necesario colocar la dirección URL de la tarjeta ESP32, en nuestro caso la desarrollada por Electronic Units. Por ello, colocamos la siguiente dirección: 
 
-Siguiente a esto, instalamos las librerías correspondientes al ESP32. Para la situación actual, instaló la librería _, por _.
+Por ello, se va a Archivo -> Preferencias -> Gestor de URLs Tarjetas y se coloca la siguiente dirección:
+
+https://dl.espressif.com/dl/package_esp32_index.json
+
+Una vez realizado este paso, y habiendo dado clic en la opción de "Ok", es posible instalar la tarjeta. Para ello se va a la pestaña de Herramientas -> Placa -> Gestor de tarjetas y aquí se instala la placa "ESP32" por "Espressif Systems".
+
+Para probar que la instalación se haya realizado correctamente, se va a la pestaña de Herramientas -> Placa -> ESP32 Arduino -> DOIT ESP32 DEVKIT V1.
+Tras esto se conecta la placa mediante un cable USB de tipo C y se selecciona el puerto COM asignado a la placa mediante Herramientas -> Puertos. Esto quiere decir que la placa es reconocida por el sistema.
 
 ## Código Utilizado
 
