@@ -3,7 +3,7 @@
 * [Creación de una Base de Datos](https://github.com/A01736353/RetoFirebase/wiki/Base-de-datos-Firebase#creaci%C3%B3n-de-una-base-de-datos)
 * [Proceso de Creación](https://github.com/A01736353/RetoFirebase/wiki/Base-de-datos-Firebase#proceso-de-creaci%C3%B3n)
 * [Configuración de Firebase](https://github.com/A01736353/RetoFirebase/wiki/Base-de-datos-Firebase#configuraci%C3%B3n-de-firebase)
-* [Creación de Realtime Database]()
+* [Creación de Realtime Database](https://github.com/A01736353/RetoFirebase/wiki/Base-de-datos-Firebase#creaci%C3%B3n-de-realtime-database)
 
 # Creación de una Base de Datos
 
@@ -64,13 +64,12 @@ Ya configurado el Firebase, se procede a acceder al apartado _Realtime Database_
 
 Estando en este espacio, se selecciona _Crear una base de datos_ y se selecciona a _Estados Unidos (us-central1)_ como la ubicación de la base de datos.
 
-< img src ="https://user-images.githubusercontent.com/93628856/204352939-d0c37962-51fd-4c55-ada7-bd1ba5f2a1d0.png" width=70% height=70%>
+<img src ="https://user-images.githubusercontent.com/93628856/204352939-d0c37962-51fd-4c55-ada7-bd1ba5f2a1d0.png" width=70% height=70%>
 
 De aquí seleccionamos _Comenzar en modo bloquedo_ para tener reglas inciales en nuestra base de datos.
 
-< img src = "https://user-images.githubusercontent.com/93628856/204353983-d5448053-de91-47b0-b87a-3f3aec9b8bc3.png" width=70% height=70%>
+<img src ="https://user-images.githubusercontent.com/93628856/204353983-d5448053-de91-47b0-b87a-3f3aec9b8bc3.png" width=70% height=70%>
 
 Finalmente, ya habiendo creado la base de datos, entramos a la sección de _Reglas_ y modificamos los apartados _write_ y _read_ a _true_; esto para permitir a todos los usuarios que entren a nuestra base de datos la escritura y lectura de los datos almacenados.
 
-< img src= "https://user-images.githubusercontent.com/93628856/204354517-021b9bcf-9989-40d7-927e-133efe9981a6.png" width=70% height=70%>
-
+<img src="https://user-images.githubusercontent.com/93628856/204354517-021b9bcf-9989-40d7-927e-133efe9981a6.png" width=70% height=70%>
