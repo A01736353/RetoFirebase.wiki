@@ -118,14 +118,14 @@ _Se declaran los arreglos de los LEDs que permiten formar los dígitos en el cá
 int LEDs[] = {22,23,1,3,19,18,5};    // for ESP32 microcontroller
 
 int zero[] = {0, 1, 1, 1, 1, 1, 1};   // cero
-int one[] = {0, 0, 0, 0, 1, 1, 0};   // uno
-int two[] = {1, 0, 1, 1, 0, 1, 1};   // dos
-int three[] = {1, 0, 0, 1, 1, 1, 1};   // tres
+int one[] = {0, 0, 0, 0, 1, 1, 0};    // uno
+int two[] = {1, 0, 1, 1, 0, 1, 1};    // dos
+int three[] = {1, 0, 0, 1, 1, 1, 1};  // tres
 int four[] = {1, 1, 0, 0, 1, 1, 0};   // cuatro 
 int five[] = {1, 1, 0, 1, 1, 0, 1};   // cinco
-int six[] = {1, 1, 1, 1, 1, 0, 1};   // seis
-int seven[] = {1, 0, 0, 0, 1, 1, 1};   // siete
-int eight[] = {1, 1, 1, 1, 1, 1, 1}; // ocho
+int six[] = {1, 1, 1, 1, 1, 0, 1};    // seis
+int seven[] = {1, 0, 0, 0, 1, 1, 1};  // siete
+int eight[] = {1, 1, 1, 1, 1, 1, 1};  // ocho
 int nine[] = {1, 1, 0, 1, 1, 1, 1};   // nueve
 int line[] = {1, 0, 0, 0, 0, 0, 0};   // nueve
 ```
