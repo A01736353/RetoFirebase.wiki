@@ -367,7 +367,7 @@ Tal y como se puede apreciar, en este sistema se logran colocar todos los sensor
 
 ## ¿Qué es?
 
-Python es un lenguaje de programación de alto nivel creado en 1991. Es conocido por su facilidad de desarrollo gracias a su sintaxis, gran biblioteca de códigos, . Es modular, de código abierto y es utilizado en múltiples áreas de desarrollo, como análisis de datos, inteligencia artificial, desarrollo web, gráficos, videojuegos, etc. Puede también ser utilizado para el envío y lectura de datos por medio de bases de datos.
+Python es un lenguaje de programación de alto nivel creado en 1991. Es conocido por su facilidad de desarrollo gracias a su sintaxis, gran biblioteca de códigos. Es modular, de código abierto y es utilizado en múltiples áreas de desarrollo, como análisis de datos, inteligencia artificial, desarrollo web, gráficos, videojuegos, etc. Puede también ser utilizado para el envío y lectura de datos por medio de bases de datos.
 
 En esta ocasión, utilizamos los códigos de Python para hacer lo siguiente:
 * Leer la información mandada a la base de datos, más en específico la que corresponde el campo "Número"
@@ -378,8 +378,11 @@ En esta ocasión, utilizamos los códigos de Python para hacer lo siguiente:
 
 Antes de siquiera poder pensar en leer y enviar información, lo primero es crear un código que nos permita acceder a la base de datos. El código completo puede ser encontrado [**aquí**](https://github.com/A01736353/RetoFirebase/blob/main/leer_escribir.py). A continuación se explica el uso de las piezas de código:
 
+_Se importó la librería "pyrebase", que nos brinda las funcionalidades necesarias para interactuar con la base de datos en Firebase:_
+
 `import pyrebase`
-_Donde se importó la librería "pyrebase", que nos brinda las funcionalidades necesarias para interactuar con la base de datos en Firebase._
+
+_Se agregan todos lo aspectos necesarios para que se acceda a NUESTRA base de datos en Firebase, como apiKey, databaseURL, etc:._
 
 ```
 config = {
@@ -393,50 +396,24 @@ config = {
 "measurementId": "G-SBB7DD27KG"
 }
 ```
-_Donde se agregan todos lo aspectos necesarios para que se acceda a NUESTRA base de datos en Firebase, como apiKey, databaseURL, etc._
+
+_Se inicializa el acceso a nuestra base de datos:_
 
 ```
 firebase = pyrebase.initialize_app(config)
 #accesing database in firebase
 db = firebase.database()
 ```
-_Donde se inicializa el acceso a nuestra base de datos._
-
-```
-#reading some atributes of the onKey elements
-all_users = db.child("app_inventor").get()
-i = 0
-for users in all_users.each():
-    if (i == 4):
-        break
-    print(users.val())
-    i = i + 1
-num = int(users.val())
-print("Valor de Número: ")
-print(num)
-```
-_Donde se lee el número otorgado por la Aplicación de AppInventor._
-
-
-```
-#undating "usuario" data
-if (num > 9):
-    db.child("app_inventor").update({"Usuario":"Elemento mayor a 9"})
-    print("Actualizado")
-else:
-    print("No Actualizado")
-```
-_Donde actualiza la información en caso de que el elemento sea mayor a 9_
-
-
 
 ### Lectura de Datos
 
 Ya habiendo accedido a la base de datos toca leer los datos que nos conciernen; para esto, se utilizaron las siguientes piezas de código:
 
+_Se crea una variable llamada "all_users" que almacena todos los campos almacenados en la sección "app_inventor" de nuestra base de datos:_
+
 `all_users = db.child("app_inventor").get()`
 
-_Donde se crea una variable llamada "all_users" que almacena todos los campos almacenados en la sección "app_inventor" de nuestra base de datos._
+_Se crea un ciclo para leer cada dato guardado en "all_users" y lo almacena en "users"; cabe mencionar que, el contador, se hizo para poder asegurar que, el ultimo dato leído, sea el correspondiente al campo "Número" para, así, asegurar que se trabaja con lo que nos concierne:_
 
 ```
 i = 0
@@ -447,7 +424,7 @@ for users in all_users.each():
     i = i + 1
 ```
 
-_Donde se crea un ciclo para leer cada dato guardado en "all_users" y lo almacena en "users"; cabe mencionar que, el contador, se hizo para poder asegurar que, el ultimo dato leído, sea el correspondiente al campo "Número" para, así, asegurar que se trabaja con lo que nos concierne._
+_El valor guardado en "users", que es un string, se convierte en un int para que se pueda trabajar con él:_
 
 ```
 num = int(users.val())
@@ -455,11 +432,11 @@ print("Valor de Número: ")
 print(num)
 ```
 
-_Donde el valor guardado en "users", que es un string, se convierte en un int para que se pueda trabajar con él._
-
 ### Envío de Datos
 
 Ya teniendo almacenado el valor que nos importa, solo falta analizarlo y, si es el caso, modificar la base de datos; para esto, se utilizaron la siguiente pieza de código:
+
+_Se hace un condicional que checa si, "num" es mayor a 9; si sí, se accede al campo usuario y se modifica su contenido al texto "Elemento mayor a 9"; si no, no modifica nada en la base de datos:_
 
 ```
 if (num > 9):
@@ -468,11 +445,3 @@ if (num > 9):
 else:
     print("No Actualizado")
 ```
-
-_Donde se hace un condicional que checa si, "num" es mayor a 9; si sí, se accede al campo usuario y se modifica su contenido al texto "Elemento mayor a 9"; si no, no modifica nada en la base de datos._
-
-## Prueba de Ejecución
-
-### Número Menor a 9
-
-### Número Mayor a 9
