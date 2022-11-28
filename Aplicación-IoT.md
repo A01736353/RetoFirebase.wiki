@@ -360,8 +360,6 @@ Para comprobar el funcionamiento de los sensores, fue importante llevar a cabo u
 
 Las conexiones utilizadas se presentan a continuación:
 
-<img src="https://media.istockphoto.com/id/1147544807/vector/thumbnail-image-vector-graphic.jpg?s=612x612&w=0&k=20&c=rnCKVbdxqkjlcs3xH87-9gocETqpspHFXu5dIGB4wuM=" width=40% height=40%>
-
 ### Conexiones individuales
 
 Antes de ensamblar una versión que incluyese todos los componentes, fue necesario experimentar con códigos y conexiones individuales para asegurarse de que estos funcionasen de forma correcta. A continuación se señalan estas conexiones realizadas:
